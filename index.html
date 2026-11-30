@@ -553,6 +553,19 @@ form.panel{display:grid;gap:12px}
 .types button{min-height:42px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
 .types button[aria-pressed=true]{background:var(--kick);border-color:var(--kick);color:var(--kickInk)}
 .fbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+[hidden]{display:none!important}
+.fsend{width:100%;font-size:18px;margin-bottom:8px;background:linear-gradient(135deg,#ffc83d,#ff8a3d);color:#1c0b3f;box-shadow:0 7px 0 #b8561c}
+.fsend[disabled]{opacity:.6;cursor:wait}
+.dealbtn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 16px;border-radius:99px;border:1px dashed var(--line);background:rgba(255,255,255,.05);color:var(--mute);font:700 14px var(--f);cursor:pointer}
+.lockbox{max-width:380px;margin:20px auto;display:grid;gap:10px;text-align:center}
+.lockbox input{min-height:52px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:700 18px var(--f);text-align:center;padding:0 14px}
+.dcard .dmeta{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.dcard .dmeta span b{font-size:14px;color:var(--ink)}
+.dcard .dact{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.dcard .dact button,.dcard .dact a{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:700 13px var(--f);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.dst{font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;margin-inline-start:auto}
+.dst[data-s="חדש"]{background:#53fc1833;color:#53fc18}.dst[data-s="בטיפול"]{background:#ffc83d33;color:#ffc83d}.dst[data-s="נסגר"]{background:#ffffff22;color:#bbb}
+.wdel{min-height:34px;padding:0 10px;border-radius:99px;border:1px solid #ff3d8166;background:#ff3d8122;color:#fff;font:700 13px var(--f);cursor:pointer}
 .fbtns .btn{font-size:15px;padding:0 10px}
 .err{color:var(--pink);font-size:14px;min-height:1.2em;margin:0}
 /* faq */
@@ -1071,6 +1084,7 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
     <span class="pill">BUSINESS</span>
     <h2>פנייה עסקית</h2>
     <p class="sub">חסות, שיתופי פעולה, פרסום בלייב או קמפיין ברשתות. ממלאים את הטופס או פונים ישירות.</p>
+    <button class="dealbtn" type="button" id="openDeals">🔒 לוח העסקאות</button>
   </div>
   <div class="wrap bgrid">
     <div class="rv">
@@ -1116,6 +1130,7 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
       <div class="fld" id="fxRow"><label for="fExtra" id="fxL"></label><input id="fExtra" maxlength="200"></div>
       <div class="fld" id="fmF"><label for="fm">ההודעה *</label><textarea id="fm" required placeholder="ספרו בקצרה על המותג ומה אתם מחפשים"></textarea></div>
       <p class="err" id="ferr" role="alert"></p>
+      <button class="btn fsend" type="submit" data-via="board" id="fSend" hidden>שליחת הפנייה ישירות אליי 🚀</button>
       <div class="fbtns">
         <button class="btn wa" type="submit" data-via="wa">שליחה בוואטסאפ</button>
         <button class="btn g" type="submit" data-via="mail">שליחה במייל</button>
@@ -1210,6 +1225,33 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
     <div style="text-align:center;margin-top:18px"><button class="btn g" type="button" id="bAdd" style="display:inline-flex">+ להוסיף הצעה משלכם</button></div>
   </div>
 </div>
+<div class="bmod" id="dmod" hidden role="dialog" aria-modal="true" aria-labelledby="dmodT">
+  <div class="bwin">
+    <div class="bhead">
+      <div><span class="pill">DEALS</span><h2 id="dmodT">לוח העסקאות</h2><p>כל הפניות העסקיות שהגיעו מהאתר. רק אתה רואה את זה.</p></div>
+      <button class="bx" id="dclose" type="button" aria-label="סגירה">✕</button>
+    </div>
+    <form class="lockbox" id="dlock">
+      <b style="font-size:20px">🔒 הלוח נעול</b>
+      <input id="dkey" type="password" placeholder="סיסמה" autocomplete="current-password" aria-label="סיסמה">
+      <button class="btn g" type="submit">כניסה</button>
+      <p class="err" id="dkerr" role="alert" style="margin:0"></p>
+    </form>
+    <div id="dbody" hidden>
+      <div class="bstats"><div><b id="dAll">0</b><span>פניות</span></div><div><b id="dNew">0</b><span>חדשות</span></div><div><b id="dWork">0</b><span>בטיפול</span></div></div>
+      <div class="wallhd" style="margin-top:14px">
+        <p id="dCount" style="margin:0;color:var(--mute)"></p>
+        <div class="wallctl">
+          <input id="dQ" type="search" placeholder="חיפוש..." aria-label="חיפוש בעסקאות">
+          <select id="dF" aria-label="סינון"><option value="">הכל</option><option>חדש</option><option>בטיפול</option><option>נסגר</option></select>
+          <button class="chipb" id="dRef" type="button" aria-label="רענון">↻</button>
+          <button class="chipb" id="dOut" type="button">יציאה</button>
+        </div>
+      </div>
+      <div class="wgrid" id="dList" style="margin-top:14px"></div>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1222,7 +1264,7 @@ const CFG={
   legendPolice:'',        // קישור discord.gg של משטרת Legend-RP
   email:'YardenRGS@gmail.com',
   wa:'972586542578',
-  sheetApi:''   // כתובת ה־Web App של Google Apps Script (מסתיימת ב־/exec)
+  sheetApi:'https://script.google.com/macros/s/AKfycbz1u78FZPADRN5QKxmcuPVTd1LzOdbJjXKj9vcisPmlKHeK0qptdm_PXD_ZXZDY5s4/exec'   // כתובת ה־Web App של Google Apps Script (מסתיימת ב־/exec)
 };
 const TOP={tips:{label:'₪',list:[]},points:{label:'נק׳',list:[]},subs:{label:'חודשים',list:[]}};
 
@@ -1514,6 +1556,7 @@ $('bform').addEventListener('submit',e=>{e.preventDefault();const via=e.submitte
  $('ferr').textContent='';
  const types=fType,xc=BCAT[fType].x,xl=xc&&fv('fExtra')?`\n${xc.l} ${fv('fExtra')}`:'';
  const msg=`פנייה עסקית ל־YardenRGS\nשם: ${fv('fn')}\nחברה: ${fv('fc')||'-'}\nליצירת קשר: ${fv('fe')}\nסוג: ${types}${xl}${BCAT[fType].b?`\nתקציב: ${fv('fb')||'לא צוין'}`:''}\n\n${fv('fm')}`;
+ if(via==='board'){sendBiz(msg);return}
  if(via==='wa'){location.href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg)}
  else if(via==='mail'){location.href='mailto:'+CFG.email+'?subject='+encodeURIComponent('פנייה עסקית - '+(fv('fc')||fv('fn')))+'&body='+encodeURIComponent(msg);say('אם המייל לא נפתח, העתיקו את הפנייה ושלחו ל־'+CFG.email)}
  else copy(msg,'הפנייה הועתקה ✓')});
@@ -1567,9 +1610,18 @@ $('sDiscord').addEventListener('click',e=>{const o=buildS();if(!o){e.preventDefa
 $('sWa').addEventListener('click',()=>{const o=buildS();if(!o)return;logS(o);location.href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(o.txt)});
 $('sCopy').addEventListener('click',()=>{const o=buildS();if(!o)return;copy(o.txt,'ההצעה הועתקה ✓');logS(o)});
 /* ---- send to board (Google Sheets) ---- */
-const API=CFG.sheetApi&&/^https:\/\/script\.google\.com\//.test(CFG.sheetApi)?CFG.sheetApi:'';
+const API=CFG.sheetApi&&/^https:\/\/script\.google\.com\//.test(CFG.sheetApi)?CFG.sheetApi:'https://script.google.com/macros/s/AKfycbz1u78FZPADRN5QKxmcuPVTd1LzOdbJjXKj9vcisPmlKHeK0qptdm_PXD_ZXZDY5s4/exec';
 const post=async d=>{const r=await fetch(API,{method:'POST',body:JSON.stringify(d)});return r.json()};
-if(API){$('sSendNote').textContent='ההצעה תופיע בלוח ההצעות של כולם.'}else{$('sSend').hidden=true;$('sSendNote').hidden=true}
+if(API){$('sSendNote').textContent='ההצעה תופיע בלוח ההצעות של כולם.';$('fSend').hidden=false}else{$('sSend').hidden=true;$('sSendNote').hidden=true}
+let ADMIN=store.get('yr_key','');
+async function sendBiz(){if(!API)return;
+ const last=+store.get('yr_lastbiz',0);if(Date.now()-last<60000){$('ferr').textContent='הפנייה כבר נשלחה. אפשר לשלוח שוב בעוד דקה.';return}
+ const btn=$('fSend');btn.disabled=true;btn.textContent='שולח...';
+ try{const j=await post({action:'biz',kind:fType,name:fv('fn'),company:fv('fc'),contact:fv('fe'),budget:BCAT[fType].b?(fv('fb')||'לא צוין'):'',extra:BCAT[fType].x&&fv('fExtra')?BCAT[fType].x.l+' '+fv('fExtra'):'',msg:fv('fm')});
+  if(j&&j.ok){store.set('yr_lastbiz',Date.now());$('fm').value='';$('fExtra').value='';store.set('yr_form',{fn:fv('fn'),fc:fv('fc'),fe:fv('fe'),fm:''});confetti(innerWidth/2,innerHeight/2,80);say('הפנייה נשלחה! אחזור אליכם בהקדם 🤝')}
+  else $('ferr').textContent='לא הצלחתי לשלוח. נסו בוואטסאפ או במייל.'}
+ catch(e){$('ferr').textContent='לא הצלחתי לשלוח. נסו בוואטסאפ או במייל.'}
+ btn.disabled=false;btn.textContent='שליחת הפנייה ישירות אליי 🚀'}
 $('sSend').addEventListener('click',async()=>{const o=buildS();if(!o)return;
  const last=+store.get('yr_lastpost',0);if(Date.now()-last<30000){$('serr').textContent='רגע, אפשר לשלוח הצעה כל 30 שניות 🙂';return}
  const btn=$('sSend');btn.disabled=true;btn.textContent='שולח...';
@@ -1593,7 +1645,7 @@ const draw=()=>{const L=$('wallList');
  if($('wallSort').value==='top')rows=rows.slice().sort((a,b)=>(b.l||0)-(a.l||0));
  $('stAll').textContent=WALL.length;$('stCh').textContent=WALL.filter(r=>r.k==='אתגר').length;$('stLikes').textContent=WALL.reduce((a,r)=>a+(Number(r.l)||0),0);
  $('wallCount').textContent=rows.length+' הצעות מוצגות';
- L.innerHTML=rows.length?rows.map((r,i)=>`<article class="wcardx" style="--c:${KC[r.k]||'#a98bff'};animation-delay:${Math.min(i,12)*40}ms"><div class="wtop"><span class="wkind">${esc(r.k)}</span><span class="wtime">${esc(ago(r.t))}</span></div><b>${esc(r.ti)}</b>${r.m?`<p>${esc(r.m)}</p>`:''}<div class="wfoot"><small>מאת ${esc(r.n||'צופה')}</small><button class="like" type="button" data-id="${esc(r.id)}" aria-pressed="${LIKED.has(String(r.id))}">❤️ <span>${Number(r.l)||0}</span></button></div></article>`).join('')
+ L.innerHTML=rows.length?rows.map((r,i)=>`<article class="wcardx" style="--c:${KC[r.k]||'#a98bff'};animation-delay:${Math.min(i,12)*40}ms"><div class="wtop"><span class="wkind">${esc(r.k)}</span><span class="wtime">${esc(ago(r.t))}</span></div><b>${esc(r.ti)}</b>${r.m?`<p>${esc(r.m)}</p>`:''}<div class="wfoot"><small>מאת ${esc(r.n||'צופה')}</small><span style="display:flex;gap:6px">${ADMIN?`<button class="wdel" type="button" data-hide="${esc(r.id)}" aria-label="מחיקה">🗑</button>`:''}<button class="like" type="button" data-id="${esc(r.id)}" aria-pressed="${LIKED.has(String(r.id))}">❤️ <span>${Number(r.l)||0}</span></button></span></div></article>`).join('')
   :'<div class="wmsg"><b>אין הצעות כאן עדיין</b>תהיו הראשונים להציע!</div>'};
 const load=async()=>{if(!API){draw();return}const t=setTimeout(()=>{if(!loaded)$('wallList').innerHTML='<div class="wmsg"><b>הלוח לא נטען כרגע</b>נסו לרענן עוד רגע.</div>'},10000);
  try{const r=await fetch(API+'?t='+Date.now());const j=await r.json();if(j&&Array.isArray(j.list)){WALL=j.list;loaded=true}}catch(e){clearTimeout(t);if(!loaded)$('wallList').innerHTML='<div class="wmsg"><b>הלוח לא נטען כרגע</b>נסו לרענן עוד רגע.</div>';return}
@@ -1605,10 +1657,51 @@ mod.addEventListener('click',e=>{if(e.target===mod)close()});addEventListener('k
 $('bAdd').addEventListener('click',()=>{close();$('sform').scrollIntoView();setTimeout(()=>$('sTitle').focus(),400)});
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of tabs.querySelectorAll('button'))x.setAttribute('aria-selected',x===b);wallK=b.dataset.k;moveInd();draw()});
 $('wallQ').addEventListener('input',draw);$('wallSort').addEventListener('change',draw);$('wallRef').addEventListener('click',load);
-$('wallList').addEventListener('click',async e=>{const b=e.target.closest('.like');if(!b||!API)return;const id=b.dataset.id;if(LIKED.has(id)){say('כבר נתתם לב להצעה הזאת 💜');return}
+$('wallList').addEventListener('click',async e=>{const h=e.target.closest('[data-hide]');if(h&&ADMIN){if(!confirm('למחוק את ההצעה מהלוח?'))return;const id=h.dataset.hide;WALL=WALL.filter(r=>String(r.id)!==id);draw();try{const j=await post({action:'hide',id,key:ADMIN});say(j&&j.ok?'ההצעה נמחקה ✓':'לא הצלחתי למחוק')}catch(err){say('לא הצלחתי למחוק')}return}
+ const b=e.target.closest('.like');if(!b||!API)return;const id=b.dataset.id;if(LIKED.has(id)){say('כבר נתתם לב להצעה הזאת 💜');return}
  LIKED.add(id);store.set('yr_liked',[...LIKED]);const row=WALL.find(r=>String(r.id)===id);if(row)row.l=(Number(row.l)||0)+1;draw();
  try{await post({action:'vote',id})}catch(err){}});
-if(location.hash==='#board')setTimeout(open,800);}
+if(location.hash==='#board')setTimeout(open,800);
+window.yrRedrawWall=draw;}
+/* ---- deals board (owner only) ---- */
+{const dm=$('dmod');let DL=[],last=null;
+const SC={'חסות':'#ffc83d','פרסום בלייב':'#ff3d81','שיתוף פעולה':'#53fc18','סקירת מוצר':'#5ee6ff','אחר':'#a98bff'};
+const when=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleDateString('he-IL')+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})};
+const lockUI=on=>{$('dlock').hidden=!on;$('dbody').hidden=on};
+const ddraw=()=>{const q=$('dQ').value.trim().toLowerCase(),f=$('dF').value;
+ const rows=DL.filter(r=>(!f||r.s===f)&&(!q||[r.n,r.c,r.e,r.m,r.k,r.x].join(' ').toLowerCase().includes(q)));
+ $('dAll').textContent=DL.length;$('dNew').textContent=DL.filter(r=>r.s==='חדש').length;$('dWork').textContent=DL.filter(r=>r.s==='בטיפול').length;
+ $('dCount').textContent=rows.length+' פניות מוצגות';
+ $('dList').innerHTML=rows.length?rows.map((r,i)=>{const ph=String(r.e).replace(/[^\d+]/g,''),isMail=/@/.test(r.e),wa=!isMail&&ph.length>=9?'https://wa.me/'+(ph.startsWith('0')?'972'+ph.slice(1):ph.replace('+','')):'';
+  return `<article class="wcardx dcard" style="--c:${SC[r.k]||'#a98bff'};animation-delay:${Math.min(i,12)*40}ms"><div class="wtop"><span class="wkind">${esc(r.k)}</span><span class="wtime">${esc(when(r.t))}</span><span class="dst" data-s="${esc(r.s)}">${esc(r.s)}</span></div>
+  <b>${esc(r.n)}${r.c?' · '+esc(r.c):''}</b>
+  <div class="dmeta"><span>📬 <b>${esc(r.e)}</b></span>${r.b?`<span>💰 תקציב: <b>${esc(r.b)}</b></span>`:''}${r.x?`<span>📎 ${esc(r.x)}</span>`:''}</div>
+  <p>${esc(r.m)}</p>
+  <div class="dact">${isMail?`<a href="mailto:${esc(r.e)}">✉️ מייל</a>`:''}${wa?`<a href="${wa}" target="_blank" rel="noopener">💬 וואטסאפ</a>`:''}<button type="button" data-cp="${esc(r.e)}">העתקה</button>
+  ${['חדש','בטיפול','נסגר'].filter(x=>x!==r.s).map(x=>`<button type="button" data-st="${x}" data-id="${esc(r.id)}">${x==='חדש'?'🟢 חדש':x==='בטיפול'?'🟡 בטיפול':'✅ נסגר'}</button>`).join('')}
+  <button type="button" data-del="${esc(r.id)}" style="border-color:#ff3d8166">🗑</button></div></article>`}).join('')
+  :'<div class="wmsg"><b>אין פניות עדיין</b>כשמישהו ישלח פנייה עסקית מהאתר, היא תופיע כאן.</div>'};
+const dload=async()=>{if(!ADMIN){lockUI(true);return}lockUI(false);$('dList').innerHTML='<div class="wmsg"><b>טוען פניות...</b></div>';
+ try{const r=await fetch(API+'?biz=1&key='+encodeURIComponent(ADMIN)+'&t='+Date.now());const j=await r.json();
+  if(j&&j.ok){DL=j.list;ddraw()}else if(j&&j.err==='key'){ADMIN='';store.set('yr_key','');lockUI(true);$('dkerr').textContent='הסיסמה השתנתה, היכנס שוב.'}
+  else $('dList').innerHTML='<div class="wmsg"><b>הלוח לא נטען</b>נסה לרענן.</div>'}
+ catch(e){$('dList').innerHTML='<div class="wmsg"><b>הלוח לא נטען</b>נסה לרענן.</div>'}};
+const dopen=()=>{last=document.activeElement;dm.hidden=false;document.body.classList.add('modal-open');
+ if(!API){lockUI(false);$('dbody').querySelector('.bstats').hidden=true;$('dList').innerHTML='<div class="wmsg"><b>📋 הלוח עוד לא מחובר</b>צריך להדביק את כתובת ה־Apps Script ב־CFG.sheetApi.</div>';return}
+ dload();setTimeout(()=>(ADMIN?$('dclose'):$('dkey')).focus(),60)};
+const dclose=()=>{dm.hidden=true;document.body.classList.remove('modal-open');if(last)last.focus()};
+$('openDeals').addEventListener('click',dopen);$('dclose').addEventListener('click',dclose);
+dm.addEventListener('click',e=>{if(e.target===dm)dclose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!dm.hidden)dclose()});
+$('dlock').addEventListener('submit',async e=>{e.preventDefault();const k=$('dkey').value;if(!k)return;$('dkerr').textContent='בודק...';
+ try{const r=await fetch(API+'?check=1&key='+encodeURIComponent(k));const j=await r.json();
+  if(j&&j.ok){ADMIN=k;store.set('yr_key',k);$('dkey').value='';$('dkerr').textContent='';if(window.yrRedrawWall)yrRedrawWall();dload()}else $('dkerr').textContent='סיסמה שגויה'}
+ catch(err){$('dkerr').textContent='לא הצלחתי לבדוק, נסה שוב'}});
+$('dOut').addEventListener('click',()=>{ADMIN='';store.set('yr_key','');DL=[];lockUI(true);if(window.yrRedrawWall)yrRedrawWall()});
+$('dQ').addEventListener('input',ddraw);$('dF').addEventListener('change',ddraw);$('dRef').addEventListener('click',dload);
+$('dList').addEventListener('click',async e=>{const c=e.target.closest('[data-cp]');if(c){copy(c.dataset.cp,'הפרטים הועתקו ✓');return}
+ const st=e.target.closest('[data-st]');if(st){const r=DL.find(x=>x.id===st.dataset.id);if(r){r.s=st.dataset.st;ddraw()}try{await post({action:'bizset',id:st.dataset.id,status:st.dataset.st,key:ADMIN})}catch(err){say('לא הצלחתי לעדכן')}return}
+ const d=e.target.closest('[data-del]');if(d){if(!confirm('למחוק את הפנייה לגמרי?'))return;DL=DL.filter(x=>x.id!==d.dataset.del);ddraw();try{await post({action:'bizdel',id:d.dataset.del,key:ADMIN})}catch(err){say('לא הצלחתי למחוק')}}});
+if(location.hash==='#deals')setTimeout(dopen,800);}
 
 
 const CH=['לנצח סיבוב רק עם אקדח','10 דקות בלי HUD','כל מוות = הצ׳אט בוחר שיר','לשחק רק עם יד אחת','לבנות בית במיינקראפט ב־15 דקות','Legend-RP: יום שלם כנהג מונית','Legend-RP: לפתוח עסק מאפס','משחק אימה עם האורות כבויים','לשחק עם רגישות עכבר כפולה','הצ׳אט מחליט כל החלטה במשחק','לנצח עם הדמות הכי גרועה','סטרים בלי לקלל, כל קללה = שכיבת סמיכה','ספידראן למשחק שאף פעם לא שיחקתי'];
