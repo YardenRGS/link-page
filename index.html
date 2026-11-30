@@ -466,6 +466,58 @@ background:linear-gradient(120deg,#ff4fa3 0%,#ff7a3d 45%,#3b1a85 100%);box-shado
 .name .ch:hover{translate:0 -10px}
 }
 @keyframes wig{0%,100%{rotate:0}20%{rotate:-12deg;scale:1.12}50%{rotate:9deg;scale:1.12}80%{rotate:-4deg}}
+.wall{margin-top:26px;background:rgba(10,4,26,.55);border:1px solid var(--line);border-radius:30px;padding:clamp(18px,3vw,30px)}
+.wallhd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.wallhd h3{font-size:clamp(24px,3vw,32px)}.wallhd p{margin:4px 0 0;color:var(--mute)}
+.wallctl{display:flex;gap:8px;flex-wrap:wrap}
+.wallctl input,.wallctl select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#0f0626;color:var(--ink);font:16px var(--f);padding:0 12px}
+.wallctl input{width:200px}
+.walltabs{margin-bottom:16px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.wcardx{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--c);animation:rowIn .45s cubic-bezier(.2,.9,.3,1.2) both}
+.wcardx .wtop{display:flex;align-items:center;gap:8px}
+.wkind{font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
+.wtime{margin-inline-start:auto;font-size:12px;color:var(--mute)}
+.wcardx b{font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.wcardx p{margin:0;color:var(--mute);font-size:14px;overflow-wrap:anywhere;white-space:pre-line}
+.wfoot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px}
+.wfoot small{color:var(--lil2);font-weight:600}
+.like{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:700 14px var(--f);cursor:pointer}
+.like[aria-pressed=true]{background:#ff3d8133;border-color:#ff3d81;color:#fff}
+.wmsg{grid-column:1/-1;text-align:center;padding:30px 16px;color:var(--mute);border:2px dashed var(--line);border-radius:20px}
+.wmsg b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.boardcta{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:clamp(20px,3vw,30px);border-radius:28px;background:linear-gradient(120deg,#3b1a85,#1c0b3f);border:2px solid #7a4dff;box-shadow:0 0 40px -14px #7a4dff}
+.boardcta h3{font-size:clamp(24px,3vw,32px)}.boardcta p{margin:6px 0 0;color:var(--mute)}.boardcta .btn{min-width:220px;font-size:18px}
+#sSend[disabled]{opacity:.6;cursor:wait}
+@media(max-width:560px){.wallctl{width:100%}.wallctl input{flex:1;width:auto}.walltabs{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}.walltabs .tind{display:none}.walltabs button[aria-selected=true]{background:#7a4dff;border-radius:10px}}
+.bmod{position:fixed;inset:0;z-index:96;display:grid;place-items:center;padding:clamp(8px,3vw,30px);background:rgba(8,2,20,.75);backdrop-filter:blur(8px)}
+.bmod[hidden]{display:none}
+.bmod:not([hidden]){animation:fadeIn .25s both}
+.bwin{position:relative;width:min(1100px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;border-radius:30px;padding:clamp(18px,3vw,32px);background:linear-gradient(170deg,#2a1260,#140629 55%);border:2px solid #7a4dff;box-shadow:0 0 70px -14px #7a4dff,0 40px 80px -30px #000;animation:popB .45s .05s both}
+.bhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.bhead h2{font-size:clamp(32px,5vw,52px);margin-top:10px}.bhead p{margin:6px 0 0;color:var(--mute)}
+.bx{flex:none;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);font-size:20px;cursor:pointer;transition:scale .3s cubic-bezier(.3,1.7,.5,1),rotate .3s}
+.bx:hover{scale:1.1;rotate:90deg;border-color:var(--pink)}
+.bstats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.bstats div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:10px 18px;text-align:center;min-width:100px}
+.bstats b{display:block;font-family:var(--mono);font-weight:400;font-size:24px;color:var(--kick)}.bstats span{font-size:12px;color:var(--mute)}
+body.modal-open{overflow:hidden}
+.dhead{border-radius:18px;padding:14px 16px;background:color-mix(in srgb,var(--c,#7a4dff) 16%,transparent);border:1px solid color-mix(in srgb,var(--c,#7a4dff) 45%,transparent)}
+.dhead b{display:block;font-size:20px;color:var(--c,#fff)}.dhead span{color:var(--mute);font-size:14px}
+.swap{animation:swapIn .5s cubic-bezier(.2,.9,.3,1) both}
+@keyframes swapIn{from{opacity:0;transform:translateX(-36px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.qg:empty{display:none}
+#qEx button{direction:rtl}
+.ltabs{max-width:560px;margin:-12px auto 24px;background:#1c0b3f;border-color:#1c0b3f;box-shadow:0 14px 30px -18px #1c0b3f}
+.ltabs button{color:#b9a6dd;font-size:15px;white-space:nowrap}
+@media(max-width:420px){.ltabs button{font-size:13px}}
+.board.lswap .pod{animation:podIn .55s cubic-bezier(.2,1.3,.4,1) both}.board.lswap .p1{animation-delay:.05s}.board.lswap .p2{animation-delay:.15s}.board.lswap .p3{animation-delay:.25s}
+.board.lswap .pb{transform-origin:bottom;animation:growUp .6s cubic-bezier(.2,1.2,.4,1) both}
+.board.lswap .rows li{animation:rowIn .45s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes podIn{from{opacity:0;transform:translateY(30px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes growUp{from{transform:scaleY(.1)}to{transform:none}}
+#catcv{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;animation:fadeIn 1s 1.8s both}
+@media(prefers-reduced-motion:reduce){#catcv{display:none}}
 /* setup */
 .sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .dark{background:#1c0b3f;color:var(--ink);border-radius:26px;padding:clamp(20px,3vw,28px)}
@@ -598,6 +650,7 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
 </nav>
 
 <header class="hero band" id="top">
+  <canvas id="catcv" aria-hidden="true"></canvas>
   <canvas id="stars" aria-hidden="true"></canvas>
   <svg class="space" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
@@ -735,7 +788,8 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
     <h2>Kick Stats & Info</h2>
     <p class="sub">התומכים והצופים הכי חזקים של הערוץ. הטבלה החיה מתעדכנת בבוטריקס.</p>
   </div>
-  <div class="tabs" role="tablist" id="tabs">
+  <div class="ttabs ltabs" role="tablist" id="tabs">
+    <i class="tind" id="ltind"></i>
     <button role="tab" aria-selected="true" data-t="tips">תומכים מובילים</button>
     <button role="tab" aria-selected="false" data-t="points">נקודות צפייה</button>
     <button role="tab" aria-selected="false" data-t="subs">סאבים</button>
@@ -814,19 +868,23 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
           <button type="button" data-v="אחר" aria-pressed="false">✨ אחר</button>
         </div>
       </div>
+      <div class="dhead" id="sHead"></div>
       <div class="f2">
         <div class="fld"><label for="sNick">הכינוי שלכם</label><input id="sNick" maxlength="30" placeholder="איך לקרוא לכם בלייב?"></div>
-        <div class="fld"><label for="sTitle">מה ההצעה? *</label><input id="sTitle" maxlength="80" placeholder="למשל: מיינקראפט הארדקור"></div>
+        <div class="fld"><label for="sTitle" id="sTitleL">מה ההצעה? *</label><input id="sTitle" maxlength="80" placeholder="למשל: מיינקראפט הארדקור"></div>
       </div>
       <div class="qg" id="qgames"></div>
-      <div class="fld"><label for="sMsg">פרטים</label><textarea id="sMsg" maxlength="600" placeholder="למה זה יהיה מגניב? חוקים לאתגר? מתי?"></textarea></div>
+      <div class="fld" id="sDiffRow" hidden><label>רמת קושי</label><div class="types" id="sDiff"><button type="button" data-v="קל" aria-pressed="false">😌 קל</button><button type="button" data-v="בינוני" aria-pressed="true">😤 בינוני</button><button type="button" data-v="קשה" aria-pressed="false">🥵 קשה</button><button type="button" data-v="בלתי אפשרי" aria-pressed="false">💀 בלתי אפשרי</button></div></div>
+      <div class="fld" id="sMsgF"><label for="sMsg" id="sMsgL">פרטים</label><textarea id="sMsg" maxlength="600" placeholder="למה זה יהיה מגניב? חוקים לאתגר? מתי?"></textarea></div>
       <p class="err" id="serr" role="alert"></p>
+      <button class="btn g" type="button" id="sSend" style="width:100%;font-size:18px">שליחת ההצעה ללוח 🚀</button>
+      <p class="tnote" id="sSendNote" style="text-align:center;margin:0"></p>
       <div class="fbtns">
         <a class="btn" id="sDiscord" style="background:#5865f2;color:#fff;box-shadow:0 8px 0 #3b45c4" href="https://discord.gg/Jg865asYG" target="_blank" rel="noopener">שליחה בדיסקורד</a>
         <button class="btn wa" type="button" id="sWa">שליחה בוואטסאפ</button>
         <button class="btn o" type="button" id="sCopy">העתקה</button>
       </div>
-      <p class="tnote" style="text-align:center">בדיסקורד: ההצעה מועתקת, ואז מדביקים אותה בשרת.</p>
+      <p class="tnote" style="text-align:center">אפשר גם לשלוח בדיסקורד או בוואטסאפ. בדיסקורד ההצעה מועתקת ומדביקים אותה בשרת.</p>
     </form>
     <div class="scol">
       <div class="panel wheel rv">
@@ -843,6 +901,10 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
         <ul class="mine" id="mine"></ul>
       </div>
     </div>
+  </div>
+  <div class="wrap boardcta rv">
+    <div><h3>📋 לוח ההצעות של כולם</h3><p>כל ההצעות והאתגרים שהצופים אי פעם שלחו, עם לבבות וחיפוש.</p></div>
+    <button class="btn g" type="button" id="openBoard">ללוח ההצעות ←</button>
   </div>
 </section>
 
@@ -883,9 +945,11 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
           <button type="button" data-v="אחר" aria-pressed="false">✨ אחר</button>
         </div>
       </div>
+      <div class="dhead" id="qHead"></div>
       <div class="fld"><label for="qNick">הכינוי שלכם</label><input id="qNick" maxlength="30" placeholder="איך לקרוא לכם בלייב?"></div>
       <label class="tog"><input type="checkbox" id="qAnon"> לשאול בעילום שם</label>
       <div class="fld"><label for="qText">השאלה *</label><textarea id="qText" maxlength="400" placeholder="מה רציתם לשאול אותי?"></textarea></div>
+      <div class="qg" id="qEx"></div>
       <p class="err" id="qerr" role="alert"></p>
       <div class="fbtns">
         <a class="btn" id="qDiscord" style="background:#5865f2;color:#fff;box-shadow:0 8px 0 #3b45c4" href="https://discord.gg/Jg865asYG" target="_blank" rel="noopener">שליחה בדיסקורד</a>
@@ -1033,22 +1097,24 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
       </div>
     </div>
     <form class="panel rv" id="bform" novalidate>
+      <div class="fld"><label>סוג הפנייה</label>
+        <div class="types" id="ftypes">
+          <button type="button" data-v="חסות" aria-pressed="true">💰 חסות</button><button type="button" data-v="פרסום בלייב" aria-pressed="false">📺 פרסום בלייב</button>
+          <button type="button" data-v="שיתוף פעולה" aria-pressed="false">🤝 שיתוף פעולה</button><button type="button" data-v="סקירת מוצר" aria-pressed="false">🎁 סקירת מוצר</button><button type="button" data-v="אחר" aria-pressed="false">✨ אחר</button>
+        </div>
+      </div>
       <div class="f2">
         <div class="fld"><label for="fn">שם מלא *</label><input id="fn" autocomplete="name" required></div>
         <div class="fld"><label for="fc">חברה / מותג</label><input id="fc" autocomplete="organization"></div>
       </div>
       <div class="f2">
         <div class="fld"><label for="fe">מייל או טלפון לחזרה *</label><input id="fe" autocomplete="email" required></div>
-        <div class="fld"><label for="fb">תקציב משוער</label>
+        <div class="fld" id="fbF"><label for="fb">תקציב משוער</label>
           <select id="fb"><option value="">לא צוין</option><option>עד ₪500</option><option>₪500–2,000</option><option>₪2,000–5,000</option><option>מעל ₪5,000</option><option>בארטר / מוצר</option></select></div>
       </div>
-      <div class="fld"><label>סוג הפנייה</label>
-        <div class="types" id="ftypes">
-          <button type="button" aria-pressed="true">חסות</button><button type="button" aria-pressed="false">פרסום בלייב</button>
-          <button type="button" aria-pressed="false">שיתוף פעולה</button><button type="button" aria-pressed="false">סקירת מוצר</button><button type="button" aria-pressed="false">אחר</button>
-        </div>
-      </div>
-      <div class="fld"><label for="fm">ההודעה *</label><textarea id="fm" required placeholder="ספרו בקצרה על המותג ומה אתם מחפשים"></textarea></div>
+      <div class="dhead" id="fHead"></div>
+      <div class="fld" id="fxRow"><label for="fExtra" id="fxL"></label><input id="fExtra" maxlength="200"></div>
+      <div class="fld" id="fmF"><label for="fm">ההודעה *</label><textarea id="fm" required placeholder="ספרו בקצרה על המותג ומה אתם מחפשים"></textarea></div>
       <p class="err" id="ferr" role="alert"></p>
       <div class="fbtns">
         <button class="btn wa" type="submit" data-via="wa">שליחה בוואטסאפ</button>
@@ -1117,6 +1183,33 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
     </div>
   </div>
 </div>
+<div class="bmod" id="bmod" hidden role="dialog" aria-modal="true" aria-labelledby="bmodT">
+  <div class="bwin">
+    <div class="bhead">
+      <div><span class="pill">BOARD</span><h2 id="bmodT">לוח ההצעות</h2><p>כל ההצעות והאתגרים שהצופים אי פעם שלחו.</p></div>
+      <button class="bx" id="bclose" type="button" aria-label="סגירה">✕</button>
+    </div>
+    <div class="bstats"><div><b id="stAll">0</b><span>הצעות</span></div><div><b id="stCh">0</b><span>אתגרים</span></div><div><b id="stLikes">0</b><span>לבבות</span></div></div>
+    <div class="wallhd" style="margin-top:14px">
+      <p id="wallCount" style="margin:0;color:var(--mute)"></p>
+      <div class="wallctl">
+        <input id="wallQ" type="search" placeholder="חיפוש..." aria-label="חיפוש בהצעות">
+        <select id="wallSort" aria-label="מיון"><option value="new">הכי חדשות</option><option value="top">הכי אהובות</option></select>
+        <button class="chipb" id="wallRef" type="button" aria-label="רענון">↻</button>
+      </div>
+    </div>
+    <div class="ttabs walltabs" id="wallTabs" role="tablist">
+      <i class="tind" id="wallInd"></i>
+      <button type="button" role="tab" data-k="" aria-selected="true">הכל</button>
+      <button type="button" role="tab" data-k="משחק" aria-selected="false">🎮 משחקים</button>
+      <button type="button" role="tab" data-k="אתגר" aria-selected="false">🔥 אתגרים</button>
+      <button type="button" role="tab" data-k="רעיון לסטרים" aria-selected="false">💡 רעיונות</button>
+      <button type="button" role="tab" data-k="אחר" aria-selected="false">✨ אחר</button>
+    </div>
+    <div class="wgrid" id="wallList"></div>
+    <div style="text-align:center;margin-top:18px"><button class="btn g" type="button" id="bAdd" style="display:inline-flex">+ להוסיף הצעה משלכם</button></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1128,12 +1221,17 @@ const CFG={
   legendDiscord:'https://discord.gg/dP3gguS2z',
   legendPolice:'',        // קישור discord.gg של משטרת Legend-RP
   email:'YardenRGS@gmail.com',
-  wa:'972586542578'
+  wa:'972586542578',
+  sheetApi:''   // כתובת ה־Web App של Google Apps Script (מסתיימת ב־/exec)
 };
 const TOP={tips:{label:'₪',list:[]},points:{label:'נק׳',list:[]},subs:{label:'חודשים',list:[]}};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let _ac=null;const beep=(f,d,type)=>{try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();const o=_ac.createOscillator(),v=_ac.createGain();o.type=type||'square';o.frequency.value=f;v.gain.setValueAtTime(.05,_ac.currentTime);v.gain.exponentialRampToValueAtTime(.0001,_ac.currentTime+d);o.connect(v);v.connect(_ac.destination);o.start();o.stop(_ac.currentTime+d)}catch(e){}};
+/* ---- category pages ---- */
+const swapIn=els=>{for(const el of els){if(!el)continue;el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap')}};
+const setHead=(el,h,d,c)=>{el.style.setProperty('--c',c);el.innerHTML='';const b=document.createElement('b');b.textContent=h;const sp=document.createElement('span');sp.textContent=d;el.append(b,sp)};
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
@@ -1258,6 +1356,88 @@ $('emoGrid').innerHTML=EMOTES.length?EMOTES.map(e=>`<button class="emo2" type="b
  $('wx').addEventListener('click',close);$('wgo').addEventListener('click',close);wp.addEventListener('click',e=>{if(e.target===wp)close()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!wp.hidden)close()})}
 
+/* cat wandering around the hero (like the snake) */
+function makeCatRunner(cv,opts){
+ const g=cv.getContext('2d');let W=0,H=0,D=1;
+ const size=()=>{D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0)};
+ size();new ResizeObserver(size).observe(cv);
+ const S=()=>Math.max(.7,Math.min(1.15,W/950));
+ let bx=W*.6,by=H*.7,tx=bx,ty=by,brot=0,bhop=0,cx=W*.3,cy=H*.75,cdir=1,ph=0,spd=0,pounce=0,py=0,last=performance.now(),rest=0;
+ const pad=()=>({x0:60,x1:Math.max(120,W-60),y0:Math.max(90,H*.25),y1:Math.max(120,H-20)});
+ const newT=(far)=>{const P=pad();let x,y,k=0;do{x=P.x0+Math.random()*(P.x1-P.x0);y=P.y0+Math.random()*(P.y1-P.y0);k++}while(far&&Math.hypot(x-bx,y-by)<W*.25&&k<10);tx=x;ty=y};
+ newT(true);
+ const LEG=(hx,hy,a,k,u,l,col,w)=>{const kx=hx+Math.sin(a)*u,ky=hy+Math.cos(a)*u;const b=a-k;const px=kx+Math.sin(b)*l,py2=ky+Math.cos(b)*l;
+  g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(hx,hy);g.lineTo(kx,ky);g.lineTo(px,py2);g.stroke();
+  g.fillStyle=col;g.beginPath();g.ellipse(px+2,py2,w*.62,w*.42,0,0,7);g.fill()};
+ const drawCat=(x,fy,dir,p,moving,jumpY)=>{const s=S();g.save();g.fillStyle='rgba(10,0,30,.28)';g.beginPath();g.ellipse(x,fy+2,46*s,7*s,0,0,7);g.fill();g.translate(x,fy-jumpY);g.scale(dir*s,s);
+  const run=moving?1:0,st=Math.sin(p),ct=Math.cos(p);
+  const L=62*(1+.12*st*run);const bob=moving?Math.sin(2*p)*2.5:0;const by=-40+bob;
+  const hip={x:-L/2,y:by+2},sh={x:L/2,y:by};
+  const fur='#e8933f',dark='#b8642a',far='#c97a35',belly='#f6c48a';
+  // tail
+  const tw=Math.sin(p*.9)*10*run+Math.sin(performance.now()/400)*4;
+  g.strokeStyle=fur;g.lineWidth=7;g.lineCap='round';g.beginPath();g.moveTo(hip.x+4,hip.y-6);g.bezierCurveTo(hip.x-22,hip.y-14+tw*.4,hip.x-34,hip.y-36+tw,hip.x-30,hip.y-50+tw);g.stroke();
+  g.strokeStyle=dark;g.lineWidth=7;g.setLineDash([5,7]);g.beginPath();g.moveTo(hip.x-12,hip.y-10+tw*.2);g.bezierCurveTo(hip.x-24,hip.y-16+tw*.4,hip.x-34,hip.y-36+tw,hip.x-30,hip.y-50+tw);g.stroke();g.setLineDash([]);
+  // far legs (gallop phases)
+  const sw=.9*run,bd=1.1*run;
+  const leg=(o)=>[Math.sin(p+o)*sw+(moving?0:0),Math.max(0,Math.sin(p+o+1.6))*bd+.15];
+  let [a,k]=leg(2.4);LEG(hip.x+6,hip.y+4,a,-k,18,20,far,7);
+  [a,k]=leg(.6);LEG(sh.x-4,sh.y+6,-a,k*.8,16,20,far,6.5);
+  // body
+  const grd=g.createLinearGradient(0,by-18,0,by+16);grd.addColorStop(0,'#f2a04c');grd.addColorStop(.7,fur);grd.addColorStop(1,belly);
+  g.fillStyle=grd;g.beginPath();g.moveTo(hip.x-6,hip.y);
+  g.bezierCurveTo(hip.x-8,hip.y-20,sh.x-10,sh.y-22-st*2*run,sh.x+8,sh.y-12);
+  g.bezierCurveTo(sh.x+14,sh.y-2,sh.x+8,sh.y+14,sh.x-6,sh.y+14);
+  g.bezierCurveTo(sh.x-20,sh.y+18+st*3*run,hip.x+14,hip.y+18,hip.x+2,hip.y+14);
+  g.bezierCurveTo(hip.x-10,hip.y+12,hip.x-10,hip.y+4,hip.x-6,hip.y);g.fill();
+  // stripes
+  g.strokeStyle=dark;g.lineWidth=3;g.lineCap='round';
+  for(let i=0;i<4;i++){const t=i/3,xx=hip.x+6+(sh.x-hip.x-14)*t;g.beginPath();g.moveTo(xx-3,by-15+Math.abs(t-.5)*-3);g.quadraticCurveTo(xx+2,by-8,xx-1,by-1);g.stroke()}
+  // near legs
+  [a,k]=leg(2.0);LEG(hip.x+4,hip.y+6,a,-k,19,21,fur,8);
+  [a,k]=leg(0);LEG(sh.x-6,sh.y+8,-a,k*.8,17,21,fur,7.5);
+  // head
+  const hx=sh.x+16,hy=sh.y-16+(moving?Math.sin(2*p+1)*1.5:0);
+  g.fillStyle=fur;g.beginPath();g.moveTo(hx-8,hy-8);g.lineTo(hx-5,hy-24);g.lineTo(hx+3,hy-12);g.fill();
+  g.beginPath();g.moveTo(hx+4,hy-11);g.lineTo(hx+12,hy-24);g.lineTo(hx+14,hy-7);g.fill();
+  g.fillStyle='#ffb3c7';g.beginPath();g.moveTo(hx-6,hy-11);g.lineTo(hx-4.5,hy-19);g.lineTo(hx,hy-12);g.fill();
+  g.beginPath();g.moveTo(hx+6,hy-11);g.lineTo(hx+11,hy-19);g.lineTo(hx+12,hy-9);g.fill();
+  const hg=g.createRadialGradient(hx,hy-4,2,hx+2,hy,16);hg.addColorStop(0,'#f6b062');hg.addColorStop(1,fur);g.fillStyle=hg;
+  g.beginPath();g.ellipse(hx+2,hy,14,12,0,0,7);g.fill();
+  g.fillStyle=belly;g.beginPath();g.ellipse(hx+11,hy+4,7,5.5,0,0,7);g.fill();
+  g.strokeStyle=dark;g.lineWidth=2.2;g.beginPath();g.moveTo(hx-4,hy-9);g.lineTo(hx-2,hy-4);g.moveTo(hx+1,hy-11);g.lineTo(hx+2,hy-5);g.stroke();
+  // eye
+  g.fillStyle='#2b1a0e';g.beginPath();g.ellipse(hx+7,hy-2,2.6,3.4,0,0,7);g.fill();g.fillStyle='#9be15d';g.beginPath();g.ellipse(hx+7,hy-2,1.6,3,0,0,7);g.fill();
+  g.fillStyle='#120a05';g.beginPath();g.ellipse(hx+7.4,hy-2,.8,2.6,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(hx+6.4,hy-3.6,.8,0,7);g.fill();
+  // nose/mouth/whiskers
+  g.fillStyle='#ff6b9a';g.beginPath();g.moveTo(hx+15,hy+1);g.lineTo(hx+17.5,hy+1);g.lineTo(hx+16.2,hy+3);g.fill();
+  g.strokeStyle='#5a3418';g.lineWidth=1;g.beginPath();g.moveTo(hx+16,hy+3);g.quadraticCurveTo(hx+14,hy+6,hx+11,hy+5);g.stroke();
+  g.strokeStyle='rgba(255,255,255,.75)';g.beginPath();g.moveTo(hx+12,hy+4);g.lineTo(hx+26,hy+2);g.moveTo(hx+12,hy+5);g.lineTo(hx+25,hy+7);g.stroke();
+  g.restore()};
+ const drawBall=(x,y,r,rot,lift)=>{g.save();g.translate(x,y);g.fillStyle='rgba(10,0,30,.28)';g.beginPath();g.ellipse(0,r+lift+1,r*(1-Math.min(.5,lift/60)),r*.3,0,0,7);g.fill();g.rotate(rot);
+  const bg=g.createRadialGradient(-r*.35,-r*.35,r*.1,0,0,r);bg.addColorStop(0,'#ff8fb6');bg.addColorStop(1,'#e01e63');g.fillStyle=bg;g.beginPath();g.arc(0,0,r,0,7);g.fill();
+  g.strokeStyle='#ffd1e3';g.lineWidth=r*.18;g.beginPath();g.arc(0,0,r*.92,-.9,.9);g.stroke();g.beginPath();g.arc(0,0,r*.92,2.2,4.1);g.stroke();g.restore()};
+ const step=now=>{const dt=Math.min(40,now-last)/16.67;last=now;g.clearRect(0,0,W,H);const s=S(),r=9*s+2;
+  // ball drifts slowly toward its target
+  const dx=tx-bx,dy=ty-by,dd=Math.hypot(dx,dy);const bs=(pounce?2.4:.9)*s+(bhop>.3?1.2:0);
+  if(dd<4)newT(false);else{bx+=dx/dd*bs*dt;by+=dy/dd*bs*dt;brot+=(dx>0?1:-1)*bs*dt/r}
+  bhop=Math.max(0,bhop-.02*dt);const lift=Math.abs(Math.sin(now/300))*2+bhop*18;
+  // cat follows, slow and curious
+  const back=(tx>bx?-1:1)*52*s;const wx=bx+back,wy=by+r;const cdx=wx-cx,cdy=wy-cy,cd=Math.hypot(cdx,cdy);
+  if(rest>0){rest-=dt;spd*=.9}else{const target=Math.min(1.25*s,cd*.02);spd+=(target-spd)*.05*dt;if(Math.random()<.0012*dt)rest=70+Math.random()*60}
+  if(cd>1){cx+=cdx/cd*spd*dt;cy+=cdy/cd*spd*dt}
+  if(Math.abs(cdx)>6&&spd>.15)cdir=Math.sign(cdx);else if(spd<=.15)cdir=Math.sign(bx-cx)||cdir;
+  const front=cx+cdir*46*s;
+  if(!pounce&&Math.hypot(bx-front,(by+r)-cy)<22*s&&spd>.5){pounce=1;bhop=1;newT(true)}
+  if(pounce){pounce+=.04*dt;py=Math.sin(Math.min(Math.PI,(pounce-1)*Math.PI))*20*s;if(pounce>=2){pounce=0;py=0}}
+  const moving=spd>.12;ph+=spd*.16*dt;
+  const draw=[[by+r,()=>drawBall(bx,by-lift,r,brot,lift)],[cy,()=>drawCat(cx,cy,cdir,ph,moving,py)]].sort((a,b)=>a[0]-b[0]);
+  for(const d of draw)d[1]();
+  requestAnimationFrame(step)};
+ requestAnimationFrame(step)}
+
+if(!RM)makeCatRunner($('catcv'));
+
 /* reveal */
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(countUp);io.unobserve(e.target)}},{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
@@ -1280,7 +1460,10 @@ const draw=t=>{const d=TOP[t],L=d.list;
  rows.innerHTML=L.length>3?L.slice(3,10).map((x,i)=>`<li><span>${i+4}</span><span>${esc(x.name)}</span><span>${esc(x.value)} ${d.label}</span></li>`).join(''):'<li class="empty">הטבלה מתעדכנת בזמן אמת בבוטריקס. לחצו למטה כדי לראות מי בטופ עכשיו.</li>';
  bnote.textContent=L.length?'':'רוצים להיות על הפודיום? תרמו או תצפו בלייב ותאספו נקודות.'};
 const tabs=$('tabs');
-tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of tabs.children)x.setAttribute('aria-selected',x===b);draw(b.dataset.t)});
+const ltind=$('ltind');const moveL=()=>{const b=tabs.querySelector('[aria-selected=true]');if(b&&b.offsetWidth){ltind.style.left=b.offsetLeft+'px';ltind.style.width=b.offsetWidth+'px'}};
+new ResizeObserver(moveL).observe(tabs);
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-selected')==='true')return;for(const x of tabs.querySelectorAll('button'))x.setAttribute('aria-selected',x===b);moveL();
+ const bd=document.querySelector('.board');bd.classList.remove('lswap');void bd.offsetWidth;draw(b.dataset.t);bd.classList.add('lswap')});
 draw('tips');
 
 /* tip */
@@ -1310,15 +1493,27 @@ $('cmds').innerHTML=cmds.map(c=>`<div class="cmd"><code>${c[0]}</code><p>${c[1]}
 
 /* business form */
 const ftypes=$('ftypes');
-ftypes.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+let fType='חסות';
+const BCAT={
+ 'חסות':{h:'💰 חסות לערוץ',d:'באנר קבוע, אזכור בכל סטרים או קוד הנחה לצופים.',p:'ספרו על המותג ואיזו חסות אתם מחפשים',x:{l:'קישור לאתר המותג',p:'https://...'},b:1,c:'#ffc83d'},
+ 'פרסום בלייב':{h:'📺 פרסום בלייב',d:'אזכור, משחק ממומן או באנר על המסך בזמן הסטרים.',p:'מה תרצו שאפרסם ואיך?',x:{l:'מתי תרצו שהפרסום יעלה?',p:'למשל: בשבוע הבא, בערב'},b:1,c:'#ff3d81'},
+ 'שיתוף פעולה':{h:'🤝 שיתוף פעולה',d:'קולאב, אירוע או תוכן משותף.',p:'איזה שיתוף פעולה יש לכם בראש?',x:{l:'קישור לערוץ או לעמוד שלכם',p:'kick.com/... או tiktok.com/@...'},b:0,c:'#53fc18'},
+ 'סקירת מוצר':{h:'🎁 סקירת מוצר',d:'ציוד גיימינג, אפליקציות ושירותים.',p:'ספרו על המוצר ומה תרצו שאבדוק בסקירה',x:{l:'איזה מוצר?',p:'שם המוצר או קישור'},b:1,c:'#5ee6ff'},
+ 'אחר':{h:'✨ פנייה אחרת',d:'כל פנייה עסקית אחרת.',p:'ספרו לי במה מדובר',x:null,b:1,c:'#a98bff'}};
+const applyF=anim=>{const c=BCAT[fType];setHead($('fHead'),c.h,c.d,c.c);$('fm').placeholder=c.p;
+ $('fxRow').hidden=!c.x;if(c.x){$('fxL').textContent=c.x.l;$('fExtra').placeholder=c.x.p}if(anim)$('fExtra').value='';
+ $('fbF').style.visibility=c.b?'visible':'hidden';
+ if(anim)swapIn([$('fHead'),$('fxRow'),$('fmF'),$('fbF')])};
+ftypes.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===fType)return;for(const x of ftypes.children)x.setAttribute('aria-pressed',x===b);fType=b.dataset.v;applyF(true)});
+applyF(false);
 const fv=id=>$(id).value.trim();
 const saved=store.get('yr_form',{});for(const k of ['fn','fc','fe','fm'])if(saved[k])$(k).value=saved[k];
 $('bform').addEventListener('input',()=>store.set('yr_form',{fn:fv('fn'),fc:fv('fc'),fe:fv('fe'),fm:fv('fm')}));
 $('bform').addEventListener('submit',e=>{e.preventDefault();const via=e.submitter?e.submitter.dataset.via:'copy';
  if(!fv('fn')||!fv('fe')||!fv('fm')){$('ferr').textContent='צריך למלא שם, דרך לחזור אליכם והודעה.';return}
  $('ferr').textContent='';
- const types=[...ftypes.children].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent).join(', ')||'לא צוין';
- const msg=`פנייה עסקית ל־YardenRGS\nשם: ${fv('fn')}\nחברה: ${fv('fc')||'-'}\nליצירת קשר: ${fv('fe')}\nסוג: ${types}\nתקציב: ${fv('fb')||'לא צוין'}\n\n${fv('fm')}`;
+ const types=fType,xc=BCAT[fType].x,xl=xc&&fv('fExtra')?`\n${xc.l} ${fv('fExtra')}`:'';
+ const msg=`פנייה עסקית ל־YardenRGS\nשם: ${fv('fn')}\nחברה: ${fv('fc')||'-'}\nליצירת קשר: ${fv('fe')}\nסוג: ${types}${xl}${BCAT[fType].b?`\nתקציב: ${fv('fb')||'לא צוין'}`:''}\n\n${fv('fm')}`;
  if(via==='wa'){location.href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg)}
  else if(via==='mail'){location.href='mailto:'+CFG.email+'?subject='+encodeURIComponent('פנייה עסקית - '+(fv('fc')||fv('fn')))+'&body='+encodeURIComponent(msg);say('אם המייל לא נפתח, העתיקו את הפנייה ושלחו ל־'+CFG.email)}
  else copy(msg,'הפנייה הועתקה ✓')});
@@ -1340,9 +1535,22 @@ addEventListener('keydown',e=>{kp=e.key===kon[kp]?kp+1:(e.key===kon[0]?1:0);if(k
 
 /* ================= SUGGESTIONS ================= */
 const stypes=$('stypes');let sType='משחק';
-stypes.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of stypes.children)x.setAttribute('aria-pressed',x===b);sType=b.dataset.v});
+
+stypes.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===sType)return;for(const x of stypes.children)x.setAttribute('aria-pressed',x===b);sType=b.dataset.v;applyS(true)});
 const QG=['Minecraft','Fortnite','GTA V','Valorant','CS2','Roblox','Rocket League','Among Us','Fall Guys','Phasmophobia','Lethal Company','Geometry Dash'];
-$('qgames').innerHTML=QG.map(q=>`<button type="button">${q}</button>`).join('');
+const SCAT={
+ 'משחק':{h:'🎮 הצעת משחק',d:'איזה משחק בא לכם שאשחק בלייב?',tl:'איזה משחק? *',tp:'למשל: Minecraft הארדקור',chips:QG,ml:'למה דווקא המשחק הזה?',mp:'מה מגניב בו? באיזה מצב לשחק?',c:'#53fc18'},
+ 'אתגר':{h:'🔥 הצעת אתגר',d:'תנו לי אתגר לסטרים. ככל שיותר משוגע, יותר טוב.',tl:'מה האתגר? *',tp:'למשל: לנצח רק עם סכין',chips:['רק עם סכין','בלי HUD','יד אחת על המקלדת','רגישות עכבר כפולה','בלי לקפוץ','הצ׳אט בוחר הכל'],ml:'חוקי האתגר',mp:'מה מותר, מה אסור, ומה קורה אם אני נכשל?',c:'#ff3d81',diff:1},
+ 'רעיון לסטרים':{h:'💡 רעיון לסטרים',d:'יש לכם רעיון לסטרים מיוחד? ספרו לי.',tl:'מה הרעיון? *',tp:'למשל: סטרים של 12 שעות',chips:['סטרים ארוך','משחק עם צופים','Q&A בלייב','טורניר צופים','סטרים בדיסקורד','ריאקשן לקליפים'],ml:'איך זה יעבוד?',mp:'מתי, כמה זמן, ומה הצ׳אט עושה?',c:'#ffc83d'},
+ 'אחר':{h:'✨ משהו אחר',d:'כל דבר אחר שבא לכם להגיד לי.',tl:'על מה מדובר? *',tp:'כתבו בקצרה',chips:[],ml:'פרטים',mp:'ספרו לי הכל',c:'#5ee6ff'}};
+let sDiff='בינוני';
+$('sDiff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('sDiff').children)x.setAttribute('aria-pressed',x===b);sDiff=b.dataset.v});
+const applyS=anim=>{const c=SCAT[sType]||SCAT['אחר'];setHead($('sHead'),c.h,c.d,c.c);
+ $('sTitleL').textContent=c.tl;$('sTitle').placeholder=c.tp;$('sMsgL').textContent=c.ml;$('sMsg').placeholder=c.mp;
+ $('qgames').innerHTML=c.chips.map(q=>`<button type="button">${esc(q)}</button>`).join('');
+ $('sDiffRow').hidden=!c.diff;
+ if(anim){$('sTitle').value='';swapIn([$('sHead'),$('sTitle').closest('.fld'),$('qgames'),$('sDiffRow'),$('sMsgF')])}};
+applyS(false);
 $('qgames').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('sTitle').value=b.textContent;$('sTitle').focus()});
 const sDraft=store.get('yr_sdraft',{});for(const k of ['sNick','sTitle','sMsg'])if(sDraft[k])$(k).value=sDraft[k];
 $('sform').addEventListener('input',()=>store.set('yr_sdraft',{sNick:$('sNick').value,sTitle:$('sTitle').value,sMsg:$('sMsg').value}));
@@ -1352,22 +1560,79 @@ $('mine').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if
 drawMine();
 const buildS=()=>{const t=$('sTitle').value.trim();if(!t){$('serr').textContent='כתבו מה ההצעה 🙂';$('sTitle').focus();return null}$('serr').textContent='';
  const nick=$('sNick').value.trim()||'צופה',msg=$('sMsg').value.trim();
- return {t,nick,txt:`💡 הצעה ל־YardenRGS\nסוג: ${sType}\nההצעה: ${t}\nמאת: ${nick}${msg?'\n\n'+msg:''}`}};
+ const dl=sType==='אתגר'?`\nרמת קושי: ${sDiff}`:'';return {t,nick,dl,txt:`💡 הצעה ל־YardenRGS\nסוג: ${sType}\nההצעה: ${t}${dl}\nמאת: ${nick}${msg?'\n\n'+msg:''}`}};
 const logS=o=>{MINE.unshift({t:o.t,k:sType,d:new Date().toLocaleDateString('he-IL')});MINE.length=Math.min(MINE.length,20);store.set('yr_mine',MINE);drawMine();
  $('sTitle').value='';$('sMsg').value='';store.set('yr_sdraft',{sNick:$('sNick').value});confetti(innerWidth/2,innerHeight/2,70)};
 $('sDiscord').addEventListener('click',e=>{const o=buildS();if(!o){e.preventDefault();return}copy(o.txt,'ההצעה הועתקה, הדביקו אותה בדיסקורד ✓');logS(o)});
 $('sWa').addEventListener('click',()=>{const o=buildS();if(!o)return;logS(o);location.href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(o.txt)});
 $('sCopy').addEventListener('click',()=>{const o=buildS();if(!o)return;copy(o.txt,'ההצעה הועתקה ✓');logS(o)});
+/* ---- send to board (Google Sheets) ---- */
+const API=CFG.sheetApi&&/^https:\/\/script\.google\.com\//.test(CFG.sheetApi)?CFG.sheetApi:'';
+const post=async d=>{const r=await fetch(API,{method:'POST',body:JSON.stringify(d)});return r.json()};
+if(API){$('sSendNote').textContent='ההצעה תופיע בלוח ההצעות של כולם.'}else{$('sSend').hidden=true;$('sSendNote').hidden=true}
+$('sSend').addEventListener('click',async()=>{const o=buildS();if(!o)return;
+ const last=+store.get('yr_lastpost',0);if(Date.now()-last<30000){$('serr').textContent='רגע, אפשר לשלוח הצעה כל 30 שניות 🙂';return}
+ const btn=$('sSend');btn.disabled=true;btn.textContent='שולח...';
+ try{const j=await post({kind:sType,title:o.t,nick:o.nick,msg:(sType==='אתגר'?'רמת קושי: '+sDiff+'\n':'')+$('sMsg').value.trim()});
+  if(j&&j.ok){store.set('yr_lastpost',Date.now());logS(o);say('ההצעה נשלחה ללוח! 🎉')}
+  else $('serr').textContent='לא הצלחתי לשלוח. נסו שוב או שלחו בדיסקורד.'}
+ catch(e){$('serr').textContent='לא הצלחתי לשלוח. נסו שוב או שלחו בדיסקורד.'}
+ btn.disabled=false;btn.textContent='שליחת ההצעה ללוח 🚀'});
+/* ---- board modal ---- */
+{const KC={'משחק':'#53fc18','אתגר':'#ff3d81','רעיון לסטרים':'#ffc83d','אחר':'#5ee6ff'};
+let WALL=[],wallK='',loaded=false,timer=0,lastFocus=null;const LIKED=new Set(store.get('yr_liked',[]));
+const ago=t=>{const d=(Date.now()-new Date(t).getTime())/1000;if(!(d>=0))return '';if(d<60)return 'עכשיו';if(d<3600)return 'לפני '+Math.floor(d/60)+' דק׳';if(d<86400)return 'לפני '+Math.floor(d/3600)+' שע׳';if(d<86400*30)return 'לפני '+Math.floor(d/86400)+' ימים';return new Date(t).toLocaleDateString('he-IL')};
+const mod=$('bmod'),tabs=$('wallTabs'),ind=$('wallInd');
+const moveInd=()=>{const b=tabs.querySelector('[aria-selected=true]');if(b&&b.offsetWidth){ind.style.left=b.offsetLeft+'px';ind.style.width=b.offsetWidth+'px'}};
+new ResizeObserver(moveInd).observe(tabs);
+const draw=()=>{const L=$('wallList');
+ if(!API){L.innerHTML='<div class="wmsg"><b>📋 הלוח עוד לא מחובר</b>בקרוב כל ההצעות יופיעו כאן. בינתיים שלחו הצעות בדיסקורד או בוואטסאפ.</div>';$('wallCount').textContent='';return}
+ if(!loaded){L.innerHTML='<div class="wmsg"><b>טוען הצעות...</b></div>';return}
+ const q=$('wallQ').value.trim().toLowerCase();
+ let rows=WALL.filter(r=>(!wallK||r.k===wallK)&&(!q||(String(r.ti)+' '+String(r.m)+' '+String(r.n)).toLowerCase().includes(q)));
+ if($('wallSort').value==='top')rows=rows.slice().sort((a,b)=>(b.l||0)-(a.l||0));
+ $('stAll').textContent=WALL.length;$('stCh').textContent=WALL.filter(r=>r.k==='אתגר').length;$('stLikes').textContent=WALL.reduce((a,r)=>a+(Number(r.l)||0),0);
+ $('wallCount').textContent=rows.length+' הצעות מוצגות';
+ L.innerHTML=rows.length?rows.map((r,i)=>`<article class="wcardx" style="--c:${KC[r.k]||'#a98bff'};animation-delay:${Math.min(i,12)*40}ms"><div class="wtop"><span class="wkind">${esc(r.k)}</span><span class="wtime">${esc(ago(r.t))}</span></div><b>${esc(r.ti)}</b>${r.m?`<p>${esc(r.m)}</p>`:''}<div class="wfoot"><small>מאת ${esc(r.n||'צופה')}</small><button class="like" type="button" data-id="${esc(r.id)}" aria-pressed="${LIKED.has(String(r.id))}">❤️ <span>${Number(r.l)||0}</span></button></div></article>`).join('')
+  :'<div class="wmsg"><b>אין הצעות כאן עדיין</b>תהיו הראשונים להציע!</div>'};
+const load=async()=>{if(!API){draw();return}const t=setTimeout(()=>{if(!loaded)$('wallList').innerHTML='<div class="wmsg"><b>הלוח לא נטען כרגע</b>נסו לרענן עוד רגע.</div>'},10000);
+ try{const r=await fetch(API+'?t='+Date.now());const j=await r.json();if(j&&Array.isArray(j.list)){WALL=j.list;loaded=true}}catch(e){clearTimeout(t);if(!loaded)$('wallList').innerHTML='<div class="wmsg"><b>הלוח לא נטען כרגע</b>נסו לרענן עוד רגע.</div>';return}
+ clearTimeout(t);draw()};
+const open=()=>{lastFocus=document.activeElement;mod.hidden=false;document.body.classList.add('modal-open');requestAnimationFrame(moveInd);draw();load();clearInterval(timer);if(API)timer=setInterval(()=>{if(!document.hidden)load()},60000);setTimeout(()=>$('bclose').focus(),50)};
+const close=()=>{mod.hidden=true;document.body.classList.remove('modal-open');clearInterval(timer);if(lastFocus)lastFocus.focus()};
+$('openBoard').addEventListener('click',open);$('bclose').addEventListener('click',close);
+mod.addEventListener('click',e=>{if(e.target===mod)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!mod.hidden)close()});
+$('bAdd').addEventListener('click',()=>{close();$('sform').scrollIntoView();setTimeout(()=>$('sTitle').focus(),400)});
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of tabs.querySelectorAll('button'))x.setAttribute('aria-selected',x===b);wallK=b.dataset.k;moveInd();draw()});
+$('wallQ').addEventListener('input',draw);$('wallSort').addEventListener('change',draw);$('wallRef').addEventListener('click',load);
+$('wallList').addEventListener('click',async e=>{const b=e.target.closest('.like');if(!b||!API)return;const id=b.dataset.id;if(LIKED.has(id)){say('כבר נתתם לב להצעה הזאת 💜');return}
+ LIKED.add(id);store.set('yr_liked',[...LIKED]);const row=WALL.find(r=>String(r.id)===id);if(row)row.l=(Number(row.l)||0)+1;draw();
+ try{await post({action:'vote',id})}catch(err){}});
+if(location.hash==='#board')setTimeout(open,800);}
+
+
 const CH=['לנצח סיבוב רק עם אקדח','10 דקות בלי HUD','כל מוות = הצ׳אט בוחר שיר','לשחק רק עם יד אחת','לבנות בית במיינקראפט ב־15 דקות','Legend-RP: יום שלם כנהג מונית','Legend-RP: לפתוח עסק מאפס','משחק אימה עם האורות כבויים','לשחק עם רגישות עכבר כפולה','הצ׳אט מחליט כל החלטה במשחק','לנצח עם הדמות הכי גרועה','סטרים בלי לקלל, כל קללה = שכיבת סמיכה','ספידראן למשחק שאף פעם לא שיחקתי'];
 let curCh='',spinning=false;
 $('spin').addEventListener('click',()=>{if(spinning)return;spinning=true;const slot=$('slot'),st=$('slotTxt');slot.classList.remove('done');slot.classList.add('spin');$('useCh').disabled=true;let n=0;const total=RM?1:22;
  const step=()=>{curCh=CH[Math.floor(Math.random()*CH.length)];st.textContent=curCh;beep(300+n*20,.03);n++;if(n<total)setTimeout(step,40+n*n*.6);else{slot.classList.remove('spin');slot.classList.add('done');spinning=false;$('useCh').disabled=false;beep(880,.2,'triangle');const r=slot.getBoundingClientRect();confetti(r.left+r.width/2,r.top,60)}};step()});
-$('useCh').addEventListener('click',()=>{if(!curCh)return;for(const x of stypes.children)x.setAttribute('aria-pressed',x.dataset.v==='אתגר');sType='אתגר';$('sTitle').value=curCh;$('sform').scrollIntoView();say('האתגר נכנס לטופס, עכשיו שלחו')});
+$('useCh').addEventListener('click',()=>{if(!curCh)return;for(const x of stypes.children)x.setAttribute('aria-pressed',x.dataset.v==='אתגר');sType='אתגר';applyS(true);$('sTitle').value=curCh;$('sform').scrollIntoView();say('האתגר נכנס לטופס, עכשיו שלחו')});
 
 
 /* ================= Q&A ================= */
 const qtypes=$('qtypes');let qType='אישי';
-qtypes.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of qtypes.children)x.setAttribute('aria-pressed',x===b);qType=b.dataset.v});
+const QCAT={
+ 'אישי':{h:'🙋 שאלה אישית',d:'כל מה שרציתם לדעת עליי.',p:'מה רציתם לשאול אותי?',ex:['ממתי התחלת לשדר?','מה החלום שלך?','מה הדבר הכי מצחיק שקרה לך בלייב?'],c:'#ff7a3d'},
+ 'גיימינג':{h:'🎮 שאלה על גיימינג',d:'משחקים, דירוגים, טיפים.',p:'מה רציתם לדעת על המשחקים שלי?',ex:['מה המשחק האהוב עליך?','איזה משחק הכי קשה ששיחקת?','איזה משחק אתה רוצה לנסות?'],c:'#53fc18'},
+ 'סטאפ וציוד':{h:'🖥 שאלה על הסטאפ',d:'מחשב, ציוד, הגדרות.',p:'מה רציתם לדעת על הציוד שלי?',ex:['איזה עכבר יש לך ולמה?','מה ההגדרות שלך במשחקים?','מה הדבר הבא שתקנה לסטאפ?'],c:'#5ee6ff'},
+ 'Legend-RP':{h:'🚓 שאלה על Legend-RP',d:'הדמות שלי, השרת והרולפליי.',p:'מה רציתם לשאול על Legend-RP?',ex:['איזו דמות אתה משחק?','איך מתחילים בשרת?','מה הרגע הכי טוב שלך בשרת?'],c:'#ffd400'},
+ 'סטרימינג':{h:'📺 שאלה על סטרימינג',d:'איך משדרים, טיפים למתחילים.',p:'מה רציתם לדעת על סטרימינג?',ex:['באיזו תוכנה אתה משדר?','טיפים למי שרוצה להתחיל לשדר?','כמה שעות בשבוע אתה משדר?'],c:'#a98bff'},
+ 'אחר':{h:'✨ שאלה אחרת',d:'כל שאלה אחרת.',p:'מה רציתם לשאול?',ex:[],c:'#ff3d81'}};
+const applyQ=anim=>{const c=QCAT[qType]||QCAT['אחר'];setHead($('qHead'),c.h,c.d,c.c);$('qText').placeholder=c.p;
+ $('qEx').innerHTML=c.ex.map(q=>`<button type="button">${esc(q)}</button>`).join('');
+ if(anim){$('qText').value='';swapIn([$('qHead'),$('qText').closest('.fld'),$('qEx')])}};
+$('qEx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('qText').value=b.textContent;$('qText').focus()});
+qtypes.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===qType)return;for(const x of qtypes.children)x.setAttribute('aria-pressed',x===b);qType=b.dataset.v;applyQ(true)});
+applyQ(false);
 const QM=store.get('yr_qmine',[]);
 const drawQ=()=>{$('qmine').innerHTML=QM.length?QM.map((m,i)=>`<li><div><b>${esc(m.t)}</b><small>${esc(m.k)} · ${esc(m.d)}</small></div><button class="cp" type="button" data-qdel="${i}">הסרה</button></li>`).join(''):'<li class="none">עוד לא שאלתם כלום.</li>'};
 $('qmine').addEventListener('click',e=>{const b=e.target.closest('[data-qdel]');if(!b)return;QM.splice(+b.dataset.qdel,1);store.set('yr_qmine',QM);drawQ()});drawQ();
