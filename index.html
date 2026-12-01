@@ -1360,7 +1360,7 @@ const CFG={
   email:'YardenRGS@gmail.com',
   wa:'972586542578',
   subathonWidget:'https://botrix.live/widgets/subathon/?bid=U9BL6vTu5Hrsx2NVnQ4nzw',   // קישור ה־OBS Widget של הסאבאתון מבוטריקס
-  sheetApi:'https://script.google.com/macros/s/AKfycbz1u78FZPADRN5QKxmcuPVTd1LzOdbJjXKj9vcisPmlKHeK0qptdm_PXD_ZXZDY5s4/exec'   // כתובת ה־Web App של Google Apps Script (מסתיימת ב־/exec)
+  sheetApi:'https://script.google.com/macros/s/AKfycbzzxVEdjiABSrWxGxDrOZD-2La1DF7UK_YDGkaFaQVxJpd-FDDUADGtm3WjlMTLSoE/exec'   // כתובת ה־Web App של Google Apps Script (מסתיימת ב־/exec)
 };
 const TOP={week:{label:'גיפטים',list:[]},month:{label:'גיפטים',list:[]},all:{label:'גיפטים',list:[]},kicks:{label:'קיקס',list:[]},watch:{label:'שעות',list:[]},chat:{label:'הודעות',list:[]}};
 
@@ -1731,7 +1731,7 @@ $('sDiscord').addEventListener('click',e=>{const o=buildS();if(!o){e.preventDefa
 $('sWa').addEventListener('click',()=>{const o=buildS();if(!o)return;logS(o);location.href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(o.txt)});
 $('sCopy').addEventListener('click',()=>{const o=buildS();if(!o)return;copy(o.txt,'ההצעה הועתקה ✓');logS(o)});
 /* ---- send to board (Google Sheets) ---- */
-const API=CFG.sheetApi&&/^https:\/\/script\.google\.com\//.test(CFG.sheetApi)?CFG.sheetApi:'https://script.google.com/macros/s/AKfycbz1u78FZPADRN5QKxmcuPVTd1LzOdbJjXKj9vcisPmlKHeK0qptdm_PXD_ZXZDY5s4/exec';
+const API=CFG.sheetApi&&/^https:\/\/script\.google\.com\//.test(CFG.sheetApi)?CFG.sheetApi:'';
 const post=async d=>{const r=await fetch(API,{method:'POST',body:JSON.stringify(d)});return r.json()};
 if(API){$('sSendNote').textContent='ההצעה תופיע בלוח ההצעות של כולם.';$('fSend').hidden=false}else{$('sSend').hidden=true;$('sSendNote').hidden=true}
 let ADMIN=store.get('yr_key','');let ROLE=store.get('yr_role',{});window.yrKey=()=>ADMIN;
