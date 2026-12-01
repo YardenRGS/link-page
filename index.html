@@ -464,6 +464,21 @@ background:linear-gradient(120deg,#ff4fa3 0%,#ff7a3d 45%,#3b1a85 100%);box-shado
 .artgal img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#1c0b3f}
 .artgal figcaption{padding:10px 12px;font-size:14px}.artgal figcaption small{display:block;color:var(--mute)}
 .artgal .none,.pubq .none{grid-column:1/-1;color:var(--mute);text-align:center}
+.annbar{position:fixed;top:0;inset-inline:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 46px;background:linear-gradient(90deg,#53fc18,#5ee6ff);color:#0c1a02;font-weight:800;text-align:center}
+.annbar button{position:absolute;inset-inline-end:10px;top:50%;translate:0 -50%;width:30px;height:30px;border:0;border-radius:50%;background:#0002;cursor:pointer;font-weight:900}
+.setwrap{max-width:900px}
+body.hasann .top{top:58px}body.hasann{padding-top:48px}
+#settings .panel{color:#f3eaff}#settings .panel h3{color:#fff}#settings .panel label,#settings .tg{color:#e9e0ff}#settings .tnote{color:#cbb8f5}
+#settings .setme{color:#1c0b3f}#settings .setme .chipb{background:#1c0b3f;color:#fff;border-color:#1c0b3f}#settings .setno{color:#4a2a80}.setlock{max-width:460px;margin:0 auto;display:grid;gap:10px}
+.setlock label,.setgrid label{font-weight:700;font-size:14px}.linkb{background:none;border:0;color:var(--kick);font:700 14px var(--f);cursor:pointer;justify-self:start;padding:0}
+.slpw summary{cursor:pointer;color:var(--mute);font-weight:700;margin-bottom:8px}
+.setme{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;font-weight:800}
+.setgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.setgrid .panel{display:grid;gap:8px;align-content:start}
+.setgrid input:not([type=checkbox]),#teamBox input:not([type=checkbox]){min-height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);font:600 15px var(--f);padding:0 12px;width:100%;color-scheme:dark}
+.tg{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}.tg input{width:20px;height:20px;accent-color:#53fc18}
+.tgrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:10px 0}
+#tmList{display:grid;gap:8px;margin-top:8px}.setno{text-align:center;color:var(--mute);font-weight:700}
 .mrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
 .mrow .tbtns button{background:rgba(255,255,255,.07)!important;border-color:var(--line)!important}.mrow .tbtns button[data-mdel]{border-color:#ff3d8188!important}
 .mrow small{display:block;color:var(--mute)}.mrow code{font-size:14px;color:#ffd43b;direction:ltr;display:inline-block}
@@ -697,11 +712,12 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
   </defs>
 </svg>
 
+<div class="annbar" id="annBar" hidden><span id="annTxt"></span><button type="button" id="annX" aria-label="סגירה">✕</button></div>
 <div class="top">
   <button class="ib" id="mopen" type="button" aria-label="תפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="status" href="https://kick.com/yardenrgs" target="_blank" rel="noopener"><i></i>KICK</a>
   <nav class="tnav" aria-label="ניווט">
-    <a href="#socials">רשתות</a><a href="#clips">קליפים</a><a href="#legend">Legend-RP</a><a href="#suggest">הצעות</a><a href="#rules">חוקים</a><a href="#qa">שאלות</a><a href="#designs">עיצובים</a><a href="#gear">הציוד</a><a href="#business">עסקים</a>
+    <a href="#socials">רשתות</a><a href="#clips">קליפים</a><a href="#legend">Legend-RP</a><a href="#suggest">הצעות</a><a href="#rules">חוקים</a><a href="#qa">שאלות</a><a href="#designs">עיצובים</a><a href="#gear">הציוד</a><a href="#business">עסקים</a><a href="#settings">⚙️</a>
   </nav>
   <a class="av" href="https://kick.com/yardenrgs" target="_blank" rel="noopener" aria-label="YardenRGS ב־Kick"><img src="logo.jpg" alt="" width="52" height="52"></a>
 </div>
@@ -722,6 +738,7 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
   <a href="#gear"><span>12</span>מאיפה הציוד שלי</a>
   <a href="#business"><span>13</span>פנייה עסקית</a>
   <a href="#faq"><span>14</span>שאלות נפוצות</a>
+  <a href="#settings"><span>15</span>⚙️ הגדרות</a>
 </nav>
 
 <header class="hero band" id="top">
@@ -1171,7 +1188,6 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
     <span class="pill">BUSINESS</span>
     <h2>פנייה עסקית</h2>
     <p class="sub">חסות, שיתופי פעולה, פרסום בלייב או קמפיין ברשתות. ממלאים את הטופס או פונים ישירות.</p>
-    <button class="dealbtn" type="button" id="openDeals">🔒 לוח העסקאות</button>
   </div>
   <div class="wrap bgrid">
     <div class="rv">
@@ -1225,6 +1241,10 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
       </div>
     </form>
   </div>
+  <div class="wrap boardcta rv">
+    <div><h3>💼 לוח העסקאות</h3><p>כל הפניות העסקיות שהגיעו מהאתר, עם סטטוס, חיפוש ויצירת קשר מהירה. 🔒 רק לירדן ולצוות המורשה.</p></div>
+    <button class="btn g" type="button" id="openDeals">🔒 ללוח העסקאות ←</button>
+  </div>
 </section>
 
 <section class="band lil" id="faq">
@@ -1240,6 +1260,52 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
     <details><summary>איך מציעים משחק או אתגר?</summary><p>באזור ההצעות: כותבים את ההצעה ושולחים בדיסקורד או בוואטסאפ. אין רעיון? סובבו את גלגל האתגרים.</p></details>
     <details><summary>איך שולחים לי עיצוב?</summary><p>באזור העיצובים שלכם: מעלים תמונה, מוסיפים אימוג׳ים וטקסט, מורידים את התמונה ושולחים לי.</p></details>
     <details><summary>איך פונים לשיתוף פעולה?</summary><p>דרך הטופס בפנייה עסקית, במייל או בוואטסאפ. אני חוזר לכל פנייה רצינית.</p></details>
+  </div>
+</section>
+
+<section class="band lil" id="settings">
+  <div class="wrap center hd rv">
+    <span class="pill">SETTINGS</span>
+    <h2>⚙️ הגדרות</h2>
+    <p class="sub">אזור הצוות. רק ירדן ומי שהוא הגדיר יכולים להיכנס.</p>
+  </div>
+  <div class="wrap setwrap rv">
+    <div class="panel setlock" id="setLock">
+      <h3>🔒 כניסה לצוות</h3>
+      <div id="sl1">
+        <label for="slEmail">האימייל שלך</label>
+        <div class="trow"><input id="slEmail" type="email" dir="ltr" placeholder="name@gmail.com" autocomplete="email"><button type="button" id="slSend">שליחת קוד</button></div>
+      </div>
+      <div id="sl2" hidden>
+        <label for="slCode">הקוד שקיבלת במייל</label>
+        <div class="trow"><input id="slCode" inputmode="numeric" maxlength="6" placeholder="6 ספרות" dir="ltr"><button type="button" id="slGo">כניסה</button></div>
+        <button class="linkb" type="button" id="slBack">← אימייל אחר</button>
+      </div>
+      <p class="err" id="slErr" role="alert"></p>
+      <details class="slpw"><summary>כניסה עם סיסמה או קוד צוות</summary><div class="trow"><input id="slPw" type="password" placeholder="סיסמה / קוד"><button type="button" id="slPwGo">כניסה</button></div></details>
+    </div>
+    <div id="setBody" hidden>
+      <div class="setme"><span id="setWho"></span><button class="chipb" type="button" id="setOut">יציאה</button></div>
+      <div class="setgrid" id="setPanels">
+        <div class="panel"><h3>📢 הודעה באתר</h3><p class="tnote">פס הודעה בראש האתר לכל הגולשים.</p>
+          <input id="cAnn" maxlength="200" placeholder="למשל: לייב מיוחד הערב ב־20:00!"><label class="tg"><input type="checkbox" id="cAnnOn"> להציג את ההודעה</label></div>
+        <div class="panel"><h3>⏱ תאריכים</h3><p class="tnote">ריק = לפי מה שבקוד.</p>
+          <label for="cBan">הבאן יורד ב־</label><input id="cBan" type="datetime-local">
+          <label for="cSub">הסאבאתון מתחיל ב־</label><input id="cSub" type="datetime-local"></div>
+        <div class="panel"><h3>📬 מה פתוח לשליחה</h3><p class="tnote">כיבוי = הצופים לא יוכלו לשלוח.</p>
+          <label class="tg"><input type="checkbox" id="cSug"> הצעות</label><label class="tg"><input type="checkbox" id="cQ"> שאלות</label>
+          <label class="tg"><input type="checkbox" id="cArt"> עיצובים</label><label class="tg"><input type="checkbox" id="cBiz"> פניות עסקיות</label></div>
+      </div>
+      <button class="btn g" type="button" id="cSave" style="width:100%;margin-top:14px">שמירת ההגדרות</button>
+      <p class="setno" id="setNo" hidden>אין לך הרשאה לשנות הגדרות. אפשר לענות ולמחוק בהצעות, בשאלות ובעיצובים.</p>
+      <div class="panel" id="teamBox" hidden style="margin-top:18px">
+        <h3>👥 הצוות שלי</h3>
+        <p class="tnote">מוסיפים לפי אימייל. האדם מקבל מייל, ונכנס כאן עם קוד שנשלח אליו. רק אתה רואה את זה.</p>
+        <div class="trow"><input id="tmN" maxlength="30" placeholder="שם"><input id="tmE" type="email" dir="ltr" placeholder="email@gmail.com"></div>
+        <div class="tgrow"><label class="tg"><input type="checkbox" id="tmBiz"> 💼 לוח העסקאות</label><label class="tg"><input type="checkbox" id="tmSet"> ⚙️ הגדרות</label><button class="btn g" type="button" id="tmAdd">הוספה</button></div>
+        <div id="tmList"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1318,20 +1384,20 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
 <div class="bmod" id="dmod" hidden role="dialog" aria-modal="true" aria-labelledby="dmodT">
   <div class="bwin">
     <div class="bhead">
-      <div><span class="pill">DEALS</span><h2 id="dmodT">לוח העסקאות</h2><p>כל הפניות העסקיות שהגיעו מהאתר. רק אתה רואה את זה.</p></div>
+      <div><span class="pill">DEALS</span><h2 id="dmodT">לוח העסקאות</h2><p>כל הפניות העסקיות שהגיעו מהאתר. רק לירדן ולצוות המורשה.</p></div>
       <button class="bx" id="dclose" type="button" aria-label="סגירה">✕</button>
     </div>
     <form class="lockbox" id="dlock">
-      <b style="font-size:20px">🔒 כניסה</b><small style="color:var(--mute)">הסיסמה שלך, או הקוד שנתת לאיש צוות</small>
+      <b style="font-size:20px">🔒 כניסה</b><small style="color:var(--mute)">סיסמה או קוד צוות</small>
       <input id="dkey" type="password" placeholder="סיסמה" autocomplete="current-password" aria-label="סיסמה">
       <button class="btn g" type="submit">כניסה</button>
       <p class="err" id="dkerr" role="alert" style="margin:0"></p>
+      <a href="#settings" id="dEmail" style="color:var(--kick);font-weight:700">או כניסה עם אימייל ←</a>
     </form>
     <div id="dbody" hidden>
       <div class="ttabs walltabs" id="dTabs" role="tablist" style="margin-bottom:14px" hidden>
         <i class="tind" id="dInd"></i>
         <button type="button" role="tab" data-b="biz" aria-selected="true">💼 עסקאות</button>
-        <button type="button" role="tab" data-b="team" aria-selected="false">👥 צוות</button>
       </div>
       <div class="bstats"><div><b id="dAll">0</b><span id="dAllL">פניות</span></div><div><b id="dNew">0</b><span>חדשות</span></div><div><b id="dWork">0</b><span>בטיפול</span></div></div>
       <div class="wallhd" style="margin-top:14px">
@@ -1360,7 +1426,7 @@ const CFG={
   email:'YardenRGS@gmail.com',
   wa:'972586542578',
   subathonWidget:'https://botrix.live/widgets/subathon/?bid=U9BL6vTu5Hrsx2NVnQ4nzw',   // קישור ה־OBS Widget של הסאבאתון מבוטריקס
-  sheetApi:'https://script.google.com/macros/s/AKfycbzzxVEdjiABSrWxGxDrOZD-2La1DF7UK_YDGkaFaQVxJpd-FDDUADGtm3WjlMTLSoE/exec'   // כתובת ה־Web App של Google Apps Script (מסתיימת ב־/exec)
+  sheetApi:'https://script.google.com/macros/s/AKfycbwcMBEVsHZqE2HVaAvQTzl1_KQ5-EGhLzWfu3PtSiR-ttZ_3DzzO6jNnn6RcVQO39E/exec'   // כתובת ה־Web App של Google Apps Script (מסתיימת ב־/exec)
 };
 const TOP={week:{label:'גיפטים',list:[]},month:{label:'גיפטים',list:[]},all:{label:'גיפטים',list:[]},kicks:{label:'קיקס',list:[]},watch:{label:'שעות',list:[]},chat:{label:'הודעות',list:[]}};
 
@@ -1467,7 +1533,8 @@ $('rgrid').innerHTML=RULES.map(r=>`<div class="rule rv" style="--c:${r[3]}"><i>$
 /* ban countdown, clips, emotes */
 const BAN_END='2026-12-07T01:35:59+02:00';   // תאריך ושעה שהבאן יורד, למשל '2026-12-03T20:00:00+02:00'
 const SUB_END='2027-04-13T00:00:00+03:00';   // תחילת הסאבאתון: 13 באפריל 2027 ב־00:00
-{const box=document.querySelector('.banbox');const banE=new Date(BAN_END).getTime(),subE=new Date(SUB_END).getTime();const pad=n=>String(n).padStart(2,'0');
+{const box=document.querySelector('.banbox');let banE=new Date(BAN_END).getTime(),subE=new Date(SUB_END).getTime();
+ window.yrSetDates=(b,su)=>{if(b){const t=new Date(b).getTime();if(!isNaN(t))banE=t}if(su){const t=new Date(su).getTime();if(!isNaN(t))subE=t}mode=''};const pad=n=>String(n).padStart(2,'0');
  const API2=CFG.sheetApi&&/^https:\/\/script\.google\.com\//.test(CFG.sheetApi)?CFG.sheetApi:'';
  const fmt=t=>{const d=new Date(t);return '📅 '+d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'numeric'})+' · '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})};
  let mode='',LT=null,lastF=0;
@@ -1828,8 +1895,8 @@ $('dList').addEventListener('click',async e=>{if(BOX!=='team')return;const b=e.t
  else if(b.dataset.mbiz)mpost({op:'biz',k:b.dataset.mbiz,biz:b.dataset.v==='1'});
  else if(b.dataset.mdel){if(confirm('להסיר את איש הצוות? הקוד שלו יפסיק לעבוד.'))mpost({op:'del',k:b.dataset.mdel})}});
 const dload=async()=>{if(!ADMIN){lockUI(true);return}lockUI(false);
- if(!ROLE.role){try{const r=await fetch(API+'?check=1&key='+encodeURIComponent(ADMIN));const j=await r.json();if(j&&j.ok){ROLE={role:j.role,biz:!!j.biz,n:j.n||''};store.set('yr_role',ROLE)}else{ADMIN='';store.set('yr_key','');lockUI(true);return}}catch(e){}}
- $('dTabs').hidden=ROLE.role!=='owner';
+ if(!ROLE.role){try{const r=await fetch(API+'?check=1&key='+encodeURIComponent(ADMIN));const j=await r.json();if(j&&j.ok){ROLE={role:j.role,biz:!!j.biz,set:!!j.set,n:j.n||''};store.set('yr_role',ROLE)}else{ADMIN='';store.set('yr_key','');lockUI(true);return}}catch(e){}}
+ $('dTabs').hidden=true;
  {const bs=$('dbody').querySelector('.bstats'),wh=$('dbody').querySelector('.wallhd');bs.hidden=false;wh.hidden=false}
  if(BOX==='team'){const bs=$('dbody').querySelector('.bstats'),wh=$('dbody').querySelector('.wallhd');bs.hidden=true;wh.hidden=true;teamUI();return}
  if(!ROLE.biz){const bs=$('dbody').querySelector('.bstats'),wh=$('dbody').querySelector('.wallhd');bs.hidden=true;wh.hidden=true;
@@ -1842,16 +1909,19 @@ $('dList').innerHTML='<div class="wmsg"><b>טוען...</b></div>';const b=BOX;
 tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.dataset.b===BOX)return;for(const x of tabs.querySelectorAll('button'))x.setAttribute('aria-selected',x===t);BOX=t.dataset.b;DL=[];$('dQ').value='';setFilter();moveD();dload()});
 setFilter();
 window.yrAdmin=()=>dopen();
+window.yrRole=()=>ROLE;
+window.yrLogin=(k,r)=>{ADMIN=k;store.set('yr_key',k);ROLE={role:r.role,biz:!!r.biz,set:!!r.set,n:r.n||''};store.set('yr_role',ROLE);if(window.yrRedrawWall)yrRedrawWall();(window.yrHooks||[]).forEach(f=>f())};
+window.yrLogout=()=>{ADMIN='';store.set('yr_key','');ROLE={};store.set('yr_role',{});if(window.yrRedrawWall)yrRedrawWall();(window.yrHooks||[]).forEach(f=>f())};
 const dopen=()=>{last=document.activeElement;dm.hidden=false;document.body.classList.add('modal-open');
  if(!API){lockUI(false);$('dList').innerHTML='<div class="wmsg"><b>📋 הלוח עוד לא מחובר</b>צריך להדביק את כתובת ה־Apps Script ב־CFG.sheetApi.</div>';return}
  dload();setTimeout(()=>(ADMIN?$('dclose'):$('dkey')).focus(),60)};
 const dclose=()=>{dm.hidden=true;document.body.classList.remove('modal-open');if(last)last.focus()};
-$('openDeals').addEventListener('click',dopen);$('dclose').addEventListener('click',dclose);
+$('openDeals').addEventListener('click',dopen);$('dEmail').addEventListener('click',()=>dclose());$('dclose').addEventListener('click',dclose);
 $('wallAdm').addEventListener('click',()=>{$('bclose').click();setTimeout(dopen,80)});
 dm.addEventListener('click',e=>{if(e.target===dm)dclose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!dm.hidden)dclose()});
 $('dlock').addEventListener('submit',async e=>{e.preventDefault();const k=$('dkey').value;if(!k)return;$('dkerr').textContent='בודק...';
  try{const r=await fetch(API+'?check=1&key='+encodeURIComponent(k));const j=await r.json();
-  if(j&&j.ok){ADMIN=k;store.set('yr_key',k);ROLE={role:j.role,biz:!!j.biz,n:j.n||''};store.set('yr_role',ROLE);BOX='biz';for(const x of tabs.querySelectorAll('button'))x.setAttribute('aria-selected',x.dataset.b==='biz');$('dkey').value='';$('dkerr').textContent='';if(window.yrRedrawWall)yrRedrawWall();(window.yrHooks||[]).forEach(f=>f());dload()}else $('dkerr').textContent='סיסמה שגויה'}
+  if(j&&j.ok){ADMIN=k;store.set('yr_key',k);ROLE={role:j.role,biz:!!j.biz,set:!!j.set,n:j.n||''};store.set('yr_role',ROLE);BOX='biz';for(const x of tabs.querySelectorAll('button'))x.setAttribute('aria-selected',x.dataset.b==='biz');$('dkey').value='';$('dkerr').textContent='';if(window.yrRedrawWall)yrRedrawWall();(window.yrHooks||[]).forEach(f=>f());dload()}else $('dkerr').textContent='סיסמה שגויה'}
  catch(err){$('dkerr').textContent='לא הצלחתי לבדוק, נסה שוב'}});
 $('dOut').addEventListener('click',()=>{ADMIN='';store.set('yr_key','');ROLE={};store.set('yr_role',{});(window.yrHooks||[]).forEach(f=>f());DL=[];lockUI(true);if(window.yrRedrawWall)yrRedrawWall()});
 $('dQ').addEventListener('input',ddraw);$('dF').addEventListener('change',ddraw);$('dRef').addEventListener('click',dload);
@@ -1904,6 +1974,55 @@ $('artGal').addEventListener('click',async e=>{const r=e.target.closest('[data-a
 document.addEventListener('click',e=>{if(e.target.closest('[data-adm]')&&window.yrAdmin)yrAdmin()});
 (window.yrHooks=window.yrHooks||[]).push(drawQ,drawA);
 loadQ();loadA();
+/* ---- site config (public) + settings (team) ---- */
+{const API3=SAPI;let C=null;
+ const applyCfg=c=>{C=c;
+  const ab=$('annBar');if(c.annOn&&c.ann&&store.get('yr_annx','')!==c.ann){$('annTxt').textContent=c.ann;ab.hidden=false}else ab.hidden=true;document.body.classList.toggle('hasann',!ab.hidden);
+  window.yrSetDates&&yrSetDates(c.banEnd,c.subStart);
+  const closed=(on,btns,note)=>{for(const id of btns){const e=$(id);if(e)e.hidden=!on||e.dataset.forceHide==='1'}const n=$(note);if(n)n.hidden=on};
+  if(!c.openSug){$('sSend').hidden=true;$('sSendNote').hidden=false;$('sSendNote').textContent='🔒 שליחת הצעות לאתר סגורה כרגע. אפשר לשלוח בדיסקורד.'}
+  if(!c.openQ)$('qSend').hidden=true;
+  if(!c.openArt)$('artSendBox').hidden=true;
+  if(!c.openBiz)$('fSend').hidden=true;
+  if(window.yrKey&&yrKey()&&typeof drawSet==='function')drawSet()};
+ $('annX').addEventListener('click',()=>{$('annBar').hidden=true;document.body.classList.remove('hasann');if(C)store.set('yr_annx',C.ann)});
+ const loadCfg=async()=>{if(!API3)return;try{const r=await fetch(API3+'?cfg=1&t='+Date.now());const j=await r.json();if(j&&j.ok)applyCfg(j)}catch(e){}};
+ loadCfg();
+ const toLocal=v=>{if(!v)return'';const d=new Date(v);if(isNaN(d))return'';const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())};
+ const fromLocal=v=>v?new Date(v).toISOString():'';
+ const post3=async d=>{try{const r=await fetch(API3,{method:'POST',body:JSON.stringify(d)});return await r.json()}catch(e){return null}};
+ const key=()=>window.yrKey&&yrKey(),R=()=>(window.yrRole&&yrRole())||{};
+ let EM='';
+ const drawSet=async()=>{const k=key();$('setLock').hidden=!!k;$('setBody').hidden=!k;if(!k)return;const r=R();
+  $('setWho').textContent='✓ מחובר כ־'+(r.role==='owner'?'ירדן (בעלים)':(r.n||'צוות'));
+  const can=!!r.set;$('setPanels').hidden=!can;$('cSave').hidden=!can;$('setNo').hidden=can;
+  if(can&&C){$('cAnn').value=C.ann||'';$('cAnnOn').checked=!!C.annOn;$('cBan').value=toLocal(C.banEnd);$('cSub').value=toLocal(C.subStart);
+   $('cSug').checked=C.openSug!==false;$('cQ').checked=C.openQ!==false;$('cArt').checked=C.openArt!==false;$('cBiz').checked=C.openBiz!==false}
+  $('teamBox').hidden=r.role!=='owner';if(r.role==='owner')drawTeam()};
+ const drawTeam=async()=>{const L=$('tmList');L.innerHTML='<p class="tnote">טוען...</p>';let M=[];
+  try{const r=await fetch(API3+'?mods=1&key='+encodeURIComponent(key())+'&t='+Date.now());const j=await r.json();if(j&&j.ok)M=j.list}catch(e){}
+  L.innerHTML=M.length?M.map(m=>`<div class="mrow"><div><b>${esc(m.n)}</b><small dir="ltr" style="text-align:start">${esc(m.e||'')}</small></div><div class="tbtns"><button type="button" data-tb="${esc(m.k)}" data-v="${m.biz?0:1}">${m.biz?'💼 עסקאות ✓':'💼 עסקאות ✗'}</button><button type="button" data-ts="${esc(m.k)}" data-v="${m.set?0:1}">${m.set?'⚙️ הגדרות ✓':'⚙️ הגדרות ✗'}</button><button type="button" data-tx="${esc(m.k)}">הסרה</button></div></div>`).join(''):'<p class="tnote">עוד אין אנשי צוות.</p>'};
+ const tmod=async d=>{const j=await post3(Object.assign({action:'mods',key:key()},d));if(j&&j.ok){drawTeam();return j}say(j&&j.err==='exists'?'האימייל הזה כבר בצוות':'לא הצלחתי לעדכן');return null};
+ $('tmAdd').addEventListener('click',async()=>{const n=$('tmN').value.trim(),e=$('tmE').value.trim();if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){say('צריך שם ואימייל תקין');return}
+  const j=await tmod({op:'add',n,e,biz:$('tmBiz').checked,set:$('tmSet').checked});if(j){$('tmN').value='';$('tmE').value='';say('נוסף! נשלח אליו מייל עם הוראות כניסה ✓')}});
+ $('tmList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tb)tmod({op:'biz',k:b.dataset.tb,biz:b.dataset.v==='1'});
+  else if(b.dataset.ts)tmod({op:'set',k:b.dataset.ts,set:b.dataset.v==='1'});
+  else if(b.dataset.tx&&confirm('להסיר מהצוות? הגישה שלו תיחסם מיד.'))tmod({op:'del',k:b.dataset.tx})});
+ $('cSave').addEventListener('click',async()=>{const b=$('cSave');b.disabled=true;
+  const j=await post3({action:'cfg',key:key(),cfg:{ann:$('cAnn').value,annOn:$('cAnnOn').checked,banEnd:fromLocal($('cBan').value),subStart:fromLocal($('cSub').value),openSug:$('cSug').checked,openQ:$('cQ').checked,openArt:$('cArt').checked,openBiz:$('cBiz').checked}});
+  b.disabled=false;if(j&&j.ok){store.set('yr_annx','');applyCfg(j);say('ההגדרות נשמרו ✓')}else say('לא הצלחתי לשמור')});
+ $('slSend').addEventListener('click',async()=>{EM=$('slEmail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(EM)){$('slErr').textContent='אימייל לא תקין';return}
+  $('slErr').textContent='שולח...';await post3({action:'login1',e:EM});$('slErr').textContent='אם האימייל מורשה, נשלח אליו קוד. בדקו גם בספאם.';$('sl1').hidden=true;$('sl2').hidden=false;$('slCode').focus()});
+ $('slBack').addEventListener('click',()=>{$('sl1').hidden=false;$('sl2').hidden=true;$('slErr').textContent=''});
+ $('slGo').addEventListener('click',async()=>{const c=$('slCode').value.trim();if(!c)return;$('slErr').textContent='בודק...';const j=await post3({action:'login2',e:EM,code:c});
+  if(j&&j.ok){$('slErr').textContent='';window.yrLogin(j.key,j);drawSet();say('נכנסת ✓')}else $('slErr').textContent='קוד שגוי או שפג תוקפו'});
+ $('slPwGo').addEventListener('click',async()=>{const k=$('slPw').value;if(!k)return;$('slErr').textContent='בודק...';
+  try{const r=await fetch(API3+'?check=1&key='+encodeURIComponent(k));const j=await r.json();if(j&&j.ok){$('slPw').value='';$('slErr').textContent='';window.yrLogin(k,j);drawSet();say('נכנסת ✓')}else $('slErr').textContent='סיסמה או קוד שגויים'}catch(e){$('slErr').textContent='לא הצלחתי לבדוק'}});
+ $('setOut').addEventListener('click',()=>{window.yrLogout();drawSet()});
+ (window.yrHooks=window.yrHooks||[]).push(()=>drawSet());
+ setTimeout(drawSet,600);
+ if(!API3){$('setLock').innerHTML='<h3>⚙️ הגדרות</h3><p class="tnote">צריך לחבר את האתר לסקריפט של גוגל.</p>'}}
 $('qNick').value=store.get('yr_qnick','');$('qNick').addEventListener('input',e=>store.set('yr_qnick',e.target.value));
 $('qAnon').addEventListener('change',e=>{$('qNick').disabled=e.target.checked});
 const buildQ=()=>{const t=$('qText').value.trim();if(!t){$('qerr').textContent='כתבו את השאלה 🙂';$('qText').focus();return null}$('qerr').textContent='';
