@@ -11,7 +11,7 @@
    IDEA: a space-arcade stream overlay - press start intro, floating cosmos, glowing cards, playable aim trainer
    PICTURE: an original cartoon streamer with headset + controller over a planet scene
    COLOUR and TYPE: deep violet + lilac bands, Kick green, hot pink, cyan; Rubik 900 + Rubik Mono One for game HUD
-   LAYOUT: intro, hero, ticker, socials, stats, Legend-RP, aim game, leaderboard, tip, setup, business, FAQ, outro */
+   LAYOUT: intro, hero, ticker, socials, stats, VisionLife, aim game, leaderboard, tip, setup, business, FAQ, outro */
 :root{color-scheme:dark;--v0:#0d0420;--v1:#1c0b3f;--v2:#2a1260;--v3:#3b1a85;--card:#1a0a3a;--lil:#c9a6f5;--lil2:#e7d6ff;
 --ink:#f5efff;--mute:#b9a6dd;--kick:#53fc18;--kickInk:#062b00;--pink:#ff3d81;--cyan:#5ee6ff;--gold:#ffc83d;--line:rgba(255,255,255,.12);
 --f:Rubik,system-ui,sans-serif;--mono:"Rubik Mono One",Rubik,system-ui,sans-serif}
@@ -188,29 +188,29 @@ box-shadow:0 7px 0 color-mix(in srgb,var(--c) 55%,#000),0 16px 26px -10px var(--
 .lil{background:var(--lil);color:#1c0b3f}
 .lil .sub{color:#4a2a80}.lil .pill{background:#1c0b3f;color:#e7d6ff}
 /* legend rp */
-.rp{background:radial-gradient(circle at 50% 0,#2a2400,#050505 60%);overflow:hidden}
-.rp .pill{background:#ffd40018;border-color:#ffd40055;color:#ffe766}.rp .pill::after{background:#ffd400}
-.rpcard{position:relative;border-radius:32px;overflow:hidden;border:2px solid #ffd400;box-shadow:0 0 0 1px #000,0 0 40px -6px #ffd40088;background:#0a0a0a;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.city{position:relative;min-height:420px;background:#050505}
+.rp{background:radial-gradient(circle at 50% 0,#00204d,#050505 60%);overflow:hidden}
+.rp .pill{background:#1e8bff18;border-color:#1e8bff55;color:#8cc8ff}.rp .pill::after{background:#1e8bff}
+.rpcard{position:relative;border-radius:32px;overflow:hidden;border:2px solid #1e8bff;box-shadow:0 0 0 1px #000,0 0 40px -6px #1e8bff88;background:#0a0a0a;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.city{position:relative;min-height:420px;background:#020814 url(vision-bg.jpg) center/cover}
 .city{display:grid;place-items:center;overflow:hidden}
-.lgglow{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd40040,#ffd40010 50%,transparent 70%)}
-.lglogo{position:relative;width:min(78%,420px);margin-top:26px;height:auto;filter:drop-shadow(0 0 18px #ffd40088) drop-shadow(0 18px 30px rgba(0,0,0,.6));animation:bob 6s ease-in-out infinite}
-.lstag{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:#ffd400;color:#111;font:400 15px "Russo One",Rubik,sans-serif;padding:6px 14px;border-radius:8px;direction:ltr;box-shadow:0 0 18px #ffd40066}
+.lgglow{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#1e8bff40,#1e8bff10 50%,transparent 70%)}
+.lglogo{position:relative;width:min(78%,420px);margin-top:26px;height:auto;filter:drop-shadow(0 0 18px #1e8bff88) drop-shadow(0 18px 30px rgba(0,0,0,.6));animation:bob 6s ease-in-out infinite}
+.lstag{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:#1e8bff;color:#fff;font:400 15px "Russo One",Rubik,sans-serif;padding:6px 14px;border-radius:8px;direction:ltr;box-shadow:0 0 18px #1e8bff66}
 .rpbody{padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:16px}
 .rplogo{display:flex;align-items:flex-end;gap:8px;direction:ltr;justify-content:flex-end}
 .rplogo .lg{font-family:"Russo One",Rubik,sans-serif;font-weight:900;font-size:clamp(38px,5.4vw,60px);line-height:1;font-style:italic;letter-spacing:.02em;padding:4px 18px 8px;background:linear-gradient(180deg,#fff 0%,#d9d9d9 45%,#9a9a9a 55%,#f2f2f2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px #000;position:relative;filter:drop-shadow(0 3px 0 #000)}
-.rplogo .lg::before{content:"";position:absolute;inset:auto -4px -6px -4px;height:42%;background:#ffd400;transform:skewX(-12deg);z-index:-1;box-shadow:0 0 22px #ffd40099;border:2px solid #000}
-.rplogo .rpt{font-family:"Russo One",Rubik,sans-serif;font-size:18px;color:#ffd400;padding:2px 8px;border:2px solid #ffd400;border-radius:6px;transform:skewX(-10deg);margin-bottom:4px}
-.rpbody p{color:#c9c2a0;margin:0}
+.rplogo .lg::before{content:"";position:absolute;inset:auto -4px -6px -4px;height:42%;background:#1e8bff;transform:skewX(-12deg);z-index:-1;box-shadow:0 0 22px #1e8bff99;border:2px solid #000}
+.rplogo .rpt{font-family:"Russo One",Rubik,sans-serif;font-size:18px;color:#1e8bff;padding:2px 8px;border:2px solid #1e8bff;border-radius:6px;transform:skewX(-10deg);margin-bottom:4px}
+.rpbody p{color:#b9cbe6;margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{padding:6px 12px;border-radius:99px;background:#ffd40014;border:1px solid #ffd40055;color:#ffe766;font-size:14px;font-weight:600}
-.conn{display:flex;align-items:center;gap:10px;background:#000;border:1px solid #ffd40044;border-radius:14px;padding:6px 6px 6px 14px;direction:ltr}
-.conn code{flex:1;font:600 15px ui-monospace,monospace;color:#ffd400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips span{padding:6px 12px;border-radius:99px;background:#1e8bff14;border:1px solid #1e8bff55;color:#8cc8ff;font-size:14px;font-weight:600}
+.conn{display:flex;align-items:center;gap:10px;background:#000;border:1px solid #1e8bff44;border-radius:14px;padding:6px 6px 6px 14px;direction:ltr}
+.conn code{flex:1;font:600 15px ui-monospace,monospace;color:#1e8bff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cp{flex:none;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font:700 14px var(--f);cursor:pointer}
-.gold{background:linear-gradient(180deg,#ffe24d,#ffd400 55%,#e6b800);color:#111;box-shadow:0 8px 0 #8a6f00,0 0 24px -6px #ffd400;border:2px solid #000}
-.rp .btn.o{border-color:#ffd40055}
-.rp .rpl{background:#0d0d0d;border-color:#ffd40033}.rp a.rpl:hover{border-color:#ffd400}
-.rp .st3{background:#0d0d0d;border-color:#ffd40033}.rp .st3 b{color:#ffd400}
+.gold{background:linear-gradient(180deg,#5fb0ff,#1e8bff 55%,#0a5fd6);color:#fff;box-shadow:0 8px 0 #073c8a,0 0 24px -6px #1e8bff;border:2px solid #000}
+.rp .btn.o{border-color:#1e8bff55}
+.rp .rpl{background:#0d0d0d;border-color:#1e8bff33}.rp a.rpl:hover{border-color:#1e8bff}
+.rp .st3{background:#0d0d0d;border-color:#1e8bff33}.rp .st3 b{color:#1e8bff}
 .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
 .st3{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:20px;padding:18px}
 .st3 b{font-family:var(--mono);color:#ffd400;font-size:22px;display:block;direction:ltr;text-align:right}
@@ -666,9 +666,9 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
 .fab{position:fixed;bottom:16px;inset-inline-start:16px;z-index:15;display:flex;flex-direction:column;gap:8px;opacity:0;pointer-events:none;transition:opacity .2s}
 .fab.on{opacity:1;pointer-events:auto}
 .fab .ib{background:#7a4dff;border:0;box-shadow:0 8px 20px -6px #000}
-.lgfab{position:fixed;bottom:16px;left:16px;z-index:15;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px 4px;border-radius:16px;background:#0a0a0a;border:2px solid #ffd400;box-shadow:0 0 18px -4px #ffd400;transition:transform .2s}
+.lgfab{position:fixed;bottom:16px;left:16px;z-index:15;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px 4px;border-radius:16px;background:#050b1a;border:2px solid #1e8bff;box-shadow:0 0 18px -4px #1e8bff;transition:transform .2s}
 .lgfab:hover{transform:translateY(-3px) scale(1.04)}.lgfab img{width:46px;height:auto;display:block}
-.lgfab span{font:400 11px "Russo One",Rubik,sans-serif;color:#ffd400;letter-spacing:.06em;direction:ltr}
+.lgfab span{font:400 11px "Russo One",Rubik,sans-serif;color:#5fb0ff;letter-spacing:.06em;direction:ltr}
 .toast{visibility:hidden;position:fixed;bottom:20px;left:50%;transform:translate(-50%,130px);background:var(--kick);color:var(--kickInk);font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .25s;z-index:110;max-width:90vw;text-align:center}
 .toast.on{visibility:visible;transform:translate(-50%,0)}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:105}
@@ -717,7 +717,7 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
   <button class="ib" id="mopen" type="button" aria-label="תפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="status" href="https://kick.com/yardenrgs" target="_blank" rel="noopener"><i></i>KICK</a>
   <nav class="tnav" aria-label="ניווט">
-    <a href="#socials">רשתות</a><a href="#clips">קליפים</a><a href="#legend">Legend-RP</a><a href="#suggest">הצעות</a><a href="#rules">חוקים</a><a href="#qa">שאלות</a><a href="#designs">עיצובים</a><a href="#gear">הציוד</a><a href="#business">עסקים</a><a href="#settings">⚙️</a>
+    <a href="#socials">רשתות</a><a href="#clips">קליפים</a><a href="#legend">VisionLife</a><a href="#suggest">הצעות</a><a href="#rules">חוקים</a><a href="#qa">שאלות</a><a href="#designs">עיצובים</a><a href="#gear">הציוד</a><a href="#business">עסקים</a><a href="#settings">⚙️</a>
   </nav>
   <a class="av" href="https://kick.com/yardenrgs" target="_blank" rel="noopener" aria-label="YardenRGS ב־Kick"><img src="logo.jpg" alt="" width="52" height="52"></a>
 </div>
@@ -726,7 +726,7 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
   <button class="ib" id="mclose" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <a href="#socials"><span>01</span>עקבו אחריי</a>
   <a href="#clips"><span>02</span>קליפים נבחרים</a>
-  <a href="#legend"><span>03</span>שרת Legend-RP</a>
+  <a href="#legend"><span>03</span>שרת VisionLife</a>
   <a href="#leaderboard"><span>04</span>לידרבורד וטופ</a>
   <a href="#tip"><span>05</span>תרומות</a>
   <a href="#suggest"><span>06</span>הצעות</a>
@@ -844,17 +844,17 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
 <section class="band rp" id="legend">
   <div class="wrap center hd rv">
     <span class="pill">FIVEM SERVER</span>
-    <h2>בואו לשחק איתי ב־Legend-RP</h2>
+    <h2>בואו לשחק איתי ב־VisionLife</h2>
     <p class="sub">השרת שאני משחק בו בלייבים. נכנסים, יוצרים דמות, ואולי נפגשים ברחובות.</p>
   </div>
   <div class="wrap rpcard rv">
     <div class="city">
       <div class="lgglow" aria-hidden="true"></div>
-      <img class="lglogo" src="legend-hd.png" alt="הלוגו של Legend-RP">
+      <img class="lglogo" src="vision-hd.png" alt="הלוגו של VisionLife">
       <span class="lstag" aria-hidden="true">LOS SANTOS</span>
     </div>
     <div class="rpbody">
-      <div class="rplogo"><span class="lg">LEGEND</span><span class="rpt">RP</span></div>
+      <div class="rplogo"><span class="lg">VISION</span><span class="rpt">LIFE</span></div>
       <p>שרת רולפליי ב־FiveM. אם אתם רואים אותי בלייב משחק שם, זה המקום להצטרף.</p>
       <div class="chips"><span>FiveM</span><span>Roleplay</span><span>GTA V</span><span>משחק איתי בלייב</span></div>
       <div class="conn"><code id="conncode"></code><button class="cp" type="button" id="conncp">העתקה</button></div>
@@ -868,7 +868,7 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
   <div class="wrap rplinks rv">
     <a class="rpl" id="lgDisc" href="#legend" data-k="legendDiscord" style="--c:#5865f2">
       <span class="si"><svg viewBox="0 0 24 24"><path fill="#fff" d="M19.5 5.3A17 17 0 0 0 15.3 4l-.5 1a15 15 0 0 0-5.6 0l-.5-1a17 17 0 0 0-4.2 1.3C1.8 9.3 1.1 13.2 1.4 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 11.2 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.5-.7-8.3-3.1-11.7zM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg></span>
-      <span><b>הדיסקורד של Legend-RP</b><small>חוקים, עדכונים, תמיכה וקהילת השרת</small></span><em class="soon">בקרוב</em>
+      <span><b>הדיסקורד של VisionLife</b><small>חוקים, עדכונים, תמיכה וקהילת השרת</small></span><em class="soon">בקרוב</em>
     </a>
     <div class="rpl rptips" style="--c:#ffc83d">
       <span class="si"><svg viewBox="0 0 24 24"><path fill="#3a1d00" d="M9 21h6v-1H9zm3-19a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span>
@@ -1048,7 +1048,7 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
           <button type="button" data-v="אישי" aria-pressed="true">🙋 אישי</button>
           <button type="button" data-v="גיימינג" aria-pressed="false">🎮 גיימינג</button>
           <button type="button" data-v="סטאפ וציוד" aria-pressed="false">🖥 סטאפ וציוד</button>
-          <button type="button" data-v="Legend-RP" aria-pressed="false">🚓 Legend-RP</button>
+          <button type="button" data-v="VisionLife" aria-pressed="false">🚓 VisionLife</button>
           <button type="button" data-v="סטרימינג" aria-pressed="false">📺 סטרימינג</button>
           <button type="button" data-v="אחר" aria-pressed="false">✨ אחר</button>
         </div>
@@ -1254,7 +1254,7 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
   </div>
   <div class="faq rv">
     <details><summary>איפה אני משדר?</summary><p>בעיקר ב־Kick, בערוץ kick.com/yardenrgs. קליפים עולים ליוטיוב ולטיקטוק.</p></details>
-    <details><summary>איך נכנסים ל־Legend-RP?</summary><p>מתקינים FiveM (צריך GTA V במחשב), לוחצים על "כניסה לשרת" באזור של Legend-RP, ויוצרים דמות. אל תשכחו לקרוא את חוקי השרת.</p></details>
+    <details><summary>איך נכנסים ל־VisionLife?</summary><p>מתקינים FiveM (צריך GTA V במחשב), לוחצים על "כניסה לשרת" באזור של VisionLife, ויוצרים דמות. אל תשכחו לקרוא את חוקי השרת.</p></details>
     <details><summary>איך תורמים ונכנסים לטופ?</summary><p>דרך דף התרומה של Botrix. כל תרומה מופיעה בלייב ונספרת בלידרבורד.</p></details>
     <details><summary>אפשר לשחק איתי?</summary><p>כן! כנסו לדיסקורד, שם מתאמים משחקים עם הצופים ומודיעים על סטרימים.</p></details>
     <details><summary>איך מציעים משחק או אתגר?</summary><p>באזור ההצעות: כותבים את ההצעה ושולחים בדיסקורד או בוואטסאפ. אין רעיון? סובבו את גלגל האתגרים.</p></details>
@@ -1298,11 +1298,16 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
       </div>
       <button class="btn g" type="button" id="cSave" style="width:100%;margin-top:14px">שמירת ההגדרות</button>
       <p class="setno" id="setNo" hidden>אין לך הרשאה לשנות הגדרות. אפשר לענות ולמחוק בהצעות, בשאלות ובעיצובים.</p>
+      <div class="panel" id="kickBox" hidden style="margin-top:18px">
+        <h3>🟢 חיבור לקיק</h3>
+        <p class="tnote" id="kickSt">בודק...</p>
+        <button class="btn g" type="button" id="kickGo">חיבור האתר לקיק ←</button>
+      </div>
       <div class="panel" id="teamBox" hidden style="margin-top:18px">
         <h3>👥 הצוות שלי</h3>
-        <p class="tnote">מוסיפים לפי אימייל. האדם מקבל מייל, ונכנס כאן עם קוד שנשלח אליו. רק אתה רואה את זה.</p>
+        <p class="tnote">מוסיפים לפי אימייל. האדם מקבל מייל, ונכנס כאן עם קוד שנשלח אליו, מכל מכשיר. 👑 בעלים = בדיוק כמוך, כולל ניהול הצוות. רק בעלים רואים את זה.</p>
         <div class="trow"><input id="tmN" maxlength="30" placeholder="שם"><input id="tmE" type="email" dir="ltr" placeholder="email@gmail.com"></div>
-        <div class="tgrow"><label class="tg"><input type="checkbox" id="tmBiz"> 💼 לוח העסקאות</label><label class="tg"><input type="checkbox" id="tmSet"> ⚙️ הגדרות</label><button class="btn g" type="button" id="tmAdd">הוספה</button></div>
+        <div class="tgrow"><label class="tg"><input type="checkbox" id="tmOwn"> 👑 בעלים (גישה מלאה)</label><label class="tg"><input type="checkbox" id="tmBiz"> 💼 לוח העסקאות</label><label class="tg"><input type="checkbox" id="tmSet"> ⚙️ הגדרות</label><button class="btn g" type="button" id="tmAdd">הוספה</button></div>
         <div id="tmList"></div>
       </div>
     </div>
@@ -1337,7 +1342,7 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
   <button class="ib" id="up" type="button" aria-label="למעלה"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
   <button class="ib" id="down" type="button" aria-label="לסקשן הבא"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
 </div>
-<a class="lgfab" href="#legend" aria-label="Legend-RP"><img src="legend-sm.png" alt=""><span>LG-RP</span></a>
+<a class="lgfab" href="#legend" aria-label="VisionLife"><img src="vision-sm.png" alt=""><span>VISION</span></a>
 <div class="wpop" id="wpop" hidden role="dialog" aria-modal="true" aria-label="ברוכים הבאים">
   <div class="wcard">
     <button class="wx" id="wx" type="button" aria-label="סגירה">✕</button>
@@ -1422,13 +1427,13 @@ const CFG={
   legendJoin:'https://cfx.re/join/bddpybb',
   legendConnect:'connect cfx.re/join/bddpybb',
   legendDiscord:'https://discord.gg/dP3gguS2z',
-  legendPolice:'',        // קישור discord.gg של משטרת Legend-RP
+  legendPolice:'',        // קישור discord.gg של משטרת VisionLife
   email:'YardenRGS@gmail.com',
   wa:'972586542578',
   subathonWidget:'https://botrix.live/widgets/subathon/?bid=U9BL6vTu5Hrsx2NVnQ4nzw',   // קישור ה־OBS Widget של הסאבאתון מבוטריקס
   sheetApi:'https://script.google.com/macros/s/AKfycbwcMBEVsHZqE2HVaAvQTzl1_KQ5-EGhLzWfu3PtSiR-ttZ_3DzzO6jNnn6RcVQO39E/exec'   // כתובת ה־Web App של Google Apps Script (מסתיימת ב־/exec)
 };
-const TOP={week:{label:'גיפטים',list:[]},month:{label:'גיפטים',list:[]},all:{label:'גיפטים',list:[]},kicks:{label:'קיקס',list:[]},watch:{label:'שעות',list:[]},chat:{label:'הודעות',list:[]}};
+const TOP={week:{label:'גיפטים',list:[]},month:{label:'גיפטים',list:[]},all:{label:'גיפטים',list:[]},kicks:{label:'קיקס',list:[]},watch:{label:'',list:[]},chat:{label:'הודעות',list:[]}};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1477,7 +1482,7 @@ const starLoop=t=>{const w=sc.clientWidth,h=sc.clientHeight;sx.clearRect(0,0,w,h
 requestAnimationFrame(starLoop);
 
 /* typer */
-const lines=['סטרימים כמעט כל יום ב־<b>Kick</b>','רולפליי ב־<b>Legend-RP</b>','צחוקים, קלאצ׳ים ו־<b>GG</b>','בואו להיות חלק מה<b>קהילה</b>'];
+const lines=['סטרימים כמעט כל יום ב־<b>Kick</b>','רולפליי ב־<b>VisionLife</b>','צחוקים, קלאצ׳ים ו־<b>GG</b>','בואו להיות חלק מה<b>קהילה</b>'];
 let li=0,ci=0,del=false;const tEl=$('typer');
 const strip=s=>s.replace(/<[^>]+>/g,'');
 const typeStep=()=>{const full=lines[li],plain=strip(full);
@@ -1487,7 +1492,7 @@ const typeStep=()=>{const full=lines[li],plain=strip(full);
 if(RM)tEl.innerHTML=lines[0];else typeStep();
 
 /* ticker */
-const tk=['LIVE ON KICK','LEGEND-RP','YARDENRGS','JOIN THE DISCORD','GG ONLY','!TIP'];
+const tk=['LIVE ON KICK','VISIONLIFE','YARDENRGS','JOIN THE DISCORD','GG ONLY','!TIP'];
 $('tick').innerHTML=[...tk,...tk,...tk,...tk].map(t=>`<span>${t}</span>`).join('');
 
 /* socials */
@@ -1527,7 +1532,7 @@ const countUp=el=>{const n=+el.dataset.n,u=el.dataset.u,t0=performance.now();con
 const GOAL={cur:0,target:400};
 {const pct=Math.max(0,Math.min(100,GOAL.cur/GOAL.target*100));$('gCur').textContent='₪'+GOAL.cur;$('gTar').textContent='₪'+GOAL.target;$('gPct').textContent=Math.round(pct)+'%';$('gLeft').textContent=GOAL.cur>=GOAL.target?'הושג! תודה 💚':'נשארו ₪'+(GOAL.target-GOAL.cur);
  const gio=new IntersectionObserver(es=>{if(es[0].isIntersecting){$('gFill').style.width=pct+'%';gio.disconnect()}},{threshold:.3});gio.observe($('goal'))}
-const RULES=[['🤝','כבוד לכולם','בלי עלבונות, גזענות או קללות על אנשים.','#53fc18'],['🚫','בלי ספאם','לא להציף את הצ׳אט באותיות, אימוטים או הודעות חוזרות.','#ff3d81'],['📢','בלי פרסומות','לא לפרסם ערוצים, שרתים או קישורים בלי אישור.','#ffc83d'],['🤐','בלי ספוילרים','לא לגלות מה קורה במשחקים או בסדרות.','#5ee6ff'],['👀','בלי סטרים־סנייפינג','לא לעזור לאחרים לפי מה שרואים בלייב, גם לא ב־Legend-RP.','#a98bff'],['🛡','מקשיבים למודים','מה שהמודים אומרים זה סופי. שאלות? בפרטי.','#ff7a3d']];
+const RULES=[['🤝','כבוד לכולם','בלי עלבונות, גזענות או קללות על אנשים.','#53fc18'],['🚫','בלי ספאם','לא להציף את הצ׳אט באותיות, אימוטים או הודעות חוזרות.','#ff3d81'],['📢','בלי פרסומות','לא לפרסם ערוצים, שרתים או קישורים בלי אישור.','#ffc83d'],['🤐','בלי ספוילרים','לא לגלות מה קורה במשחקים או בסדרות.','#5ee6ff'],['👀','בלי סטרים־סנייפינג','לא לעזור לאחרים לפי מה שרואים בלייב, גם לא ב־VisionLife.','#a98bff'],['🛡','מקשיבים למודים','מה שהמודים אומרים זה סופי. שאלות? בפרטי.','#ff7a3d']];
 $('rgrid').innerHTML=RULES.map(r=>`<div class="rule rv" style="--c:${r[3]}"><i>${r[0]}</i><div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('');
 
 /* ban countdown, clips, emotes */
@@ -1671,7 +1676,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 $('conncode').textContent=CFG.legendConnect;
 $('conncp').addEventListener('click',()=>copy(CFG.legendConnect,'פקודת החיבור הועתקה, הדביקו ב־F8'));
 if(CFG.legendJoin){$('rpjoin').href=CFG.legendJoin;$('rpnote').textContent=''}
-else $('rpnote').textContent='קישור החיבור הישיר לשרת יתווסף בקרוב. בינתיים אפשר לחפש "Legend-RP" ברשימת השרתים ב־FiveM.';
+else $('rpnote').textContent='קישור החיבור הישיר לשרת יתווסף בקרוב. בינתיים אפשר לחפש "VisionLife" ברשימת השרתים ב־FiveM.';
 
 
 for(const a of document.querySelectorAll('.rpl[data-k]')){const u=CFG[a.dataset.k];
@@ -1680,9 +1685,11 @@ for(const a of document.querySelectorAll('.rpl[data-k]')){const u=CFG[a.dataset.
 /* leaderboard */
 const pod=$('podium'),rows=$('rows'),bnote=$('bnote');let curT='week';
 const draw=t=>{const d=TOP[t],L=d.list,max=L.length?Math.max(...L.map(x=>+x.v||0),1):1;
- const slot=(i,cls)=>{const x=L[i];return `<div class="pod ${cls}"><div class="pc">${x?esc(x.n).slice(0,2).toUpperCase():'?'}</div><b>${x?esc(x.n):'המקום פנוי'}</b><small>${x?esc(x.v)+' '+d.label:'אולי אתה?'}</small><div class="pb">${i+1}</div></div>`};
+ const fv=x=>{const v=+x.v||0;if(t==='watch'){const d=Math.floor(v/1440),h=Math.floor(v%1440/60),m=Math.round(v%60);return d?d+'d '+h+'h':(h?h+'h '+m+'m':m+'m')}return v.toLocaleString('en-US')+(d.label?' '+d.label:'')};
+ const fn=x=>t==='watch'?fv(x):(+x.v||0).toLocaleString('en-US');
+ const slot=(i,cls)=>{const x=L[i];return `<div class="pod ${cls}"><div class="pc">${x?esc(x.n).slice(0,2).toUpperCase():'?'}</div><b>${x?esc(x.n):'המקום פנוי'}</b><small>${x?esc(fv(x)):'אולי אתה?'}</small><div class="pb">${i+1}</div></div>`};
  pod.innerHTML=slot(1,'p2')+slot(0,'p1')+slot(2,'p3');
- rows.innerHTML=L.length>3?L.slice(3,10).map((x,i)=>`<li style="--w:${Math.max(6,Math.round((+x.v||0)/max*100))}%"><span>${i+4}</span><span>${esc(x.n)}</span><span>${esc(x.v)}</span></li>`).join(''):`<li class="empty">${L.length?'עוד אין מקומות 4–10.':'עוד אין נתונים בלשונית הזאת.'}</li>`;
+ rows.innerHTML=L.length>3?L.slice(3,10).map((x,i)=>`<li style="--w:${Math.max(6,Math.round((+x.v||0)/max*100))}%"><span>${i+4}</span><span>${esc(x.n)}</span><span>${esc(fn(x))}</span></li>`).join(''):`<li class="empty">${L.length?'עוד אין מקומות 4–10.':'עוד אין נתונים בלשונית הזאת.'}</li>`;
  bnote.textContent=L.length?'':'רוצים להיות על הפודיום? תנו גיפטים, צפו ודברו בצ׳אט בלייב.'};
 const tabs=$('tabs');
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-selected')==='true')return;for(const x of tabs.querySelectorAll('button'))x.setAttribute('aria-selected',x===b);curT=b.dataset.t;
@@ -1716,7 +1723,7 @@ $('stores').innerHTML=Object.keys(STORES).map(k=>{const st=STORES[k],it=specs.fi
  return `<div class="store" style="--c:${st.c}${st.ci?';--ci:'+st.ci:''}"><div class="shead"><span class="slogo">${st.l||st.n}</span><div><b>${st.n}</b><small>${st.d}</small></div></div>
  <ul class="sitems">${it.map(x=>`<li>${x[0]}<span>${x[1]}</span></li>`).join('')}</ul>
  <a class="btn g" href="${st.u}" target="_blank" rel="noopener">לאתר של ${st.n} ↗</a></div>`}).join('');
-const cmds=[['!discord','קישור לשרת הדיסקורד'],['!tip','קישור לתרומה'],['!points','כמה נקודות צברתם'],['!top','מי בטופ עכשיו'],['!legend','איך נכנסים ל־Legend-RP'],['!pc','הסטאפ שלי'],['!website','איך נכנסים לאתר'],['!clip','קליפ של 30 השניות האחרונות'],['!ytc','קישור ליוטיוב של הקליפים']];
+const cmds=[['!discord','קישור לשרת הדיסקורד'],['!tip','קישור לתרומה'],['!points','כמה נקודות צברתם'],['!top','מי בטופ עכשיו'],['!vision','איך נכנסים ל־VisionLife'],['!pc','הסטאפ שלי'],['!website','איך נכנסים לאתר'],['!clip','קליפ של 30 השניות האחרונות'],['!ytc','קישור ליוטיוב של הקליפים']];
 $('cmds').innerHTML=cmds.map(c=>`<div class="cmd"><code>${c[0]}</code><p>${c[1]}</p><button class="cp" type="button" data-copy="${c[0]}">העתקה</button></div>`).join('');
 
 /* business form */
@@ -1855,7 +1862,7 @@ if(location.hash==='#board')setTimeout(open,800);
 window.yrRedrawWall=draw;}
 /* ---- admin boards (owner only): biz / q / art ---- */
 {const dm=$('dmod');let DL=[],last=null,BOX='biz';
-const SC={'חסות':'#ffc83d','פרסום בלייב':'#ff3d81','שיתוף פעולה':'#53fc18','סקירת מוצר':'#5ee6ff','אישי':'#ff7a3d','גיימינג':'#53fc18','סטאפ וציוד':'#5ee6ff','Legend-RP':'#ffd400','סטרימינג':'#a98bff','אחר':'#a98bff'};
+const SC={'חסות':'#ffc83d','פרסום בלייב':'#ff3d81','שיתוף פעולה':'#53fc18','סקירת מוצר':'#5ee6ff','אישי':'#ff7a3d','גיימינג':'#53fc18','סטאפ וציוד':'#5ee6ff','VisionLife':'#1e8bff','סטרימינג':'#a98bff','אחר':'#a98bff'};
 const BL={timer:['','','',''],team:['','','',''],biz:['פניות','💼','אין פניות עדיין','כשמישהו ישלח פנייה עסקית מהאתר, היא תופיע כאן.'],q:['שאלות','❓','אין שאלות עדיין','שאלות ששולחים ב־Q&A יופיעו כאן.'],art:['עיצובים','🎨','אין עיצובים עדיין','עיצובים שצופים שולחים מהסטודיו יופיעו כאן.']};
 const ST=BOX=>BOX==='timer'?['חדש']:BOX==='q'?['חדש','נענה']:BOX==='art'?['חדש','אהבתי','בשימוש']:['חדש','בטיפול','נסגר'];
 const SE={'חדש':'🟢 חדש','בטיפול':'🟡 בטיפול','נסגר':'✅ נסגר','נענה':'✅ נענה','אהבתי':'💚 אהבתי','בשימוש':'⭐ בשימוש'};
@@ -1931,7 +1938,7 @@ $('dList').addEventListener('click',async e=>{const c=e.target.closest('[data-cp
 if(location.hash==='#deals'||location.hash==='#admin')setTimeout(dopen,800);}
 
 
-const CH=['לנצח סיבוב רק עם אקדח','10 דקות בלי HUD','כל מוות = הצ׳אט בוחר שיר','לשחק רק עם יד אחת','לבנות בית במיינקראפט ב־15 דקות','Legend-RP: יום שלם כנהג מונית','Legend-RP: לפתוח עסק מאפס','משחק אימה עם האורות כבויים','לשחק עם רגישות עכבר כפולה','הצ׳אט מחליט כל החלטה במשחק','לנצח עם הדמות הכי גרועה','סטרים בלי לקלל, כל קללה = שכיבת סמיכה','ספידראן למשחק שאף פעם לא שיחקתי'];
+const CH=['לנצח סיבוב רק עם אקדח','10 דקות בלי HUD','כל מוות = הצ׳אט בוחר שיר','לשחק רק עם יד אחת','לבנות בית במיינקראפט ב־15 דקות','VisionLife: יום שלם כנהג מונית','VisionLife: לפתוח עסק מאפס','משחק אימה עם האורות כבויים','לשחק עם רגישות עכבר כפולה','הצ׳אט מחליט כל החלטה במשחק','לנצח עם הדמות הכי גרועה','סטרים בלי לקלל, כל קללה = שכיבת סמיכה','ספידראן למשחק שאף פעם לא שיחקתי'];
 let curCh='',spinning=false;
 $('spin').addEventListener('click',()=>{if(spinning)return;spinning=true;const slot=$('slot'),st=$('slotTxt');slot.classList.remove('done');slot.classList.add('spin');$('useCh').disabled=true;let n=0;const total=RM?1:22;
  const step=()=>{curCh=CH[Math.floor(Math.random()*CH.length)];st.textContent=curCh;beep(300+n*20,.03);n++;if(n<total)setTimeout(step,40+n*n*.6);else{slot.classList.remove('spin');slot.classList.add('done');spinning=false;$('useCh').disabled=false;beep(880,.2,'triangle');const r=slot.getBoundingClientRect();confetti(r.left+r.width/2,r.top,60)}};step()});
@@ -1944,7 +1951,7 @@ const QCAT={
  'אישי':{h:'🙋 שאלה אישית',d:'כל מה שרציתם לדעת עליי.',p:'מה רציתם לשאול אותי?',ex:['ממתי התחלת לשדר?','מה החלום שלך?','מה הדבר הכי מצחיק שקרה לך בלייב?'],c:'#ff7a3d'},
  'גיימינג':{h:'🎮 שאלה על גיימינג',d:'משחקים, דירוגים, טיפים.',p:'מה רציתם לדעת על המשחקים שלי?',ex:['מה המשחק האהוב עליך?','איזה משחק הכי קשה ששיחקת?','איזה משחק אתה רוצה לנסות?'],c:'#53fc18'},
  'סטאפ וציוד':{h:'🖥 שאלה על הסטאפ',d:'מחשב, ציוד, הגדרות.',p:'מה רציתם לדעת על הציוד שלי?',ex:['איזה עכבר יש לך ולמה?','מה ההגדרות שלך במשחקים?','מה הדבר הבא שתקנה לסטאפ?'],c:'#5ee6ff'},
- 'Legend-RP':{h:'🚓 שאלה על Legend-RP',d:'הדמות שלי, השרת והרולפליי.',p:'מה רציתם לשאול על Legend-RP?',ex:['איזו דמות אתה משחק?','איך מתחילים בשרת?','מה הרגע הכי טוב שלך בשרת?'],c:'#ffd400'},
+ 'VisionLife':{h:'🚓 שאלה על VisionLife',d:'הדמות שלי, השרת והרולפליי.',p:'מה רציתם לשאול על VisionLife?',ex:['איזו דמות אתה משחק?','איך מתחילים בשרת?','מה הרגע הכי טוב שלך בשרת?'],c:'#ffd400'},
  'סטרימינג':{h:'📺 שאלה על סטרימינג',d:'איך משדרים, טיפים למתחילים.',p:'מה רציתם לדעת על סטרימינג?',ex:['באיזו תוכנה אתה משדר?','טיפים למי שרוצה להתחיל לשדר?','כמה שעות בשבוע אתה משדר?'],c:'#a98bff'},
  'אחר':{h:'✨ שאלה אחרת',d:'כל שאלה אחרת.',p:'מה רציתם לשאול?',ex:[],c:'#ff3d81'}};
 const applyQ=anim=>{const c=QCAT[qType]||QCAT['אחר'];setHead($('qHead'),c.h,c.d,c.c);$('qText').placeholder=c.p;
@@ -1994,19 +2001,24 @@ loadQ();loadA();
  const key=()=>window.yrKey&&yrKey(),R=()=>(window.yrRole&&yrRole())||{};
  let EM='';
  const drawSet=async()=>{const k=key();$('setLock').hidden=!!k;$('setBody').hidden=!k;if(!k)return;const r=R();
-  $('setWho').textContent='✓ מחובר כ־'+(r.role==='owner'?'ירדן (בעלים)':(r.n||'צוות'));
+  $('setWho').textContent='✓ מחובר כ־'+(r.role==='owner'?((r.n||'ירדן')+' (בעלים 👑)'):(r.n||'צוות'));
   const can=!!r.set;$('setPanels').hidden=!can;$('cSave').hidden=!can;$('setNo').hidden=can;
   if(can&&C){$('cAnn').value=C.ann||'';$('cAnnOn').checked=!!C.annOn;$('cBan').value=toLocal(C.banEnd);$('cSub').value=toLocal(C.subStart);
    $('cSug').checked=C.openSug!==false;$('cQ').checked=C.openQ!==false;$('cArt').checked=C.openArt!==false;$('cBiz').checked=C.openBiz!==false}
-  $('teamBox').hidden=r.role!=='owner';if(r.role==='owner')drawTeam()};
+  $('teamBox').hidden=r.role!=='owner';$('kickBox').hidden=r.role!=='owner';if(r.role==='owner'){drawTeam();kickSt()}};
+ const kickSt=async()=>{try{const r=await fetch(API3+'?kickstatus=1&key='+encodeURIComponent(key())+'&t='+Date.now());const j=await r.json();
+  $('kickSt').textContent=!j.hasApp?'⚠️ קודם מדביקים את KICK_CLIENT_ID ו־KICK_CLIENT_SECRET בקוד ב־Apps Script.':j.connected?'✅ מחובר! הודעות, גיפטים וקיקס נספרים אוטומטית. אפשר ללחוץ שוב כדי לחבר מחדש.':'עוד לא מחובר. לוחצים על הכפתור ומתחברים עם חשבון הקיק של הערוץ.';
+  $('kickGo').hidden=!j.hasApp}catch(e){$('kickSt').textContent='לא הצלחתי לבדוק. האם עדכנת את הקוד ב־Apps Script?'}};
+ $('kickGo').addEventListener('click',()=>window.open(API3+'?kick=connect','_blank','noopener'));
  const drawTeam=async()=>{const L=$('tmList');L.innerHTML='<p class="tnote">טוען...</p>';let M=[];
   try{const r=await fetch(API3+'?mods=1&key='+encodeURIComponent(key())+'&t='+Date.now());const j=await r.json();if(j&&j.ok)M=j.list}catch(e){}
-  L.innerHTML=M.length?M.map(m=>`<div class="mrow"><div><b>${esc(m.n)}</b><small dir="ltr" style="text-align:start">${esc(m.e||'')}</small></div><div class="tbtns"><button type="button" data-tb="${esc(m.k)}" data-v="${m.biz?0:1}">${m.biz?'💼 עסקאות ✓':'💼 עסקאות ✗'}</button><button type="button" data-ts="${esc(m.k)}" data-v="${m.set?0:1}">${m.set?'⚙️ הגדרות ✓':'⚙️ הגדרות ✗'}</button><button type="button" data-tx="${esc(m.k)}">הסרה</button></div></div>`).join(''):'<p class="tnote">עוד אין אנשי צוות.</p>'};
+  L.innerHTML=M.length?M.map(m=>`<div class="mrow"><div><b>${esc(m.n)}</b><small dir="ltr" style="text-align:start">${esc(m.e||'')}</small></div><div class="tbtns"><button type="button" data-to="${esc(m.k)}" data-v="${m.own?0:1}">${m.own?'👑 בעלים ✓':'👑 בעלים ✗'}</button>${m.own?'':`<button type="button" data-tb="${esc(m.k)}" data-v="${m.biz?0:1}">`}${m.own?'':`${m.biz?'💼 עסקאות ✓':'💼 עסקאות ✗'}</button><button type="button" data-ts="${esc(m.k)}" data-v="${m.set?0:1}">${m.set?'⚙️ הגדרות ✓':'⚙️ הגדרות ✗'}</button>`}<button type="button" data-tx="${esc(m.k)}">הסרה</button></div></div>`).join(''):'<p class="tnote">עוד אין אנשי צוות.</p>'};
  const tmod=async d=>{const j=await post3(Object.assign({action:'mods',key:key()},d));if(j&&j.ok){drawTeam();return j}say(j&&j.err==='exists'?'האימייל הזה כבר בצוות':'לא הצלחתי לעדכן');return null};
  $('tmAdd').addEventListener('click',async()=>{const n=$('tmN').value.trim(),e=$('tmE').value.trim();if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){say('צריך שם ואימייל תקין');return}
-  const j=await tmod({op:'add',n,e,biz:$('tmBiz').checked,set:$('tmSet').checked});if(j){$('tmN').value='';$('tmE').value='';say('נוסף! נשלח אליו מייל עם הוראות כניסה ✓')}});
+  const j=await tmod({op:'add',n,e,own:$('tmOwn').checked,biz:$('tmBiz').checked,set:$('tmSet').checked});if(j){$('tmN').value='';$('tmE').value='';say('נוסף! נשלח אליו מייל עם הוראות כניסה ✓')}});
  $('tmList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.tb)tmod({op:'biz',k:b.dataset.tb,biz:b.dataset.v==='1'});
+  if(b.dataset.to){if(b.dataset.v==='1'&&!confirm('לתת לו גישת בעלים מלאה? הוא יוכל גם לנהל את הצוות.'))return;tmod({op:'own',k:b.dataset.to,own:b.dataset.v==='1'})}
+  else if(b.dataset.tb)tmod({op:'biz',k:b.dataset.tb,biz:b.dataset.v==='1'});
   else if(b.dataset.ts)tmod({op:'set',k:b.dataset.ts,set:b.dataset.v==='1'});
   else if(b.dataset.tx&&confirm('להסיר מהצוות? הגישה שלו תיחסם מיד.'))tmod({op:'del',k:b.dataset.tx})});
  $('cSave').addEventListener('click',async()=>{const b=$('cSave');b.disabled=true;
