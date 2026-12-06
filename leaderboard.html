@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>טבלת הצופים של YardenRGS</title><meta name="description" content="מי הכי צופה בערוץ של YardenRGS ב-Kick">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1c0b3f;--deep:#0d0420;--up:#2a1260;--ink:#f5efff;--mute:#b9a6dd;--kick:#53fc18;--gold:#ffc83d;--silver:#d5dcf0;--bronze:#f09a5c}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif}
+main,header{max-width:860px;margin:auto;padding:0 16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px}
+a{color:inherit}header a{font-weight:600;text-decoration:none;padding:8px 0}
+.live{background:var(--kick);color:#062b00;border-radius:10px;padding:8px 14px!important}
+:focus-visible{outline:3px solid var(--kick);outline-offset:2px}
+h1{font-size:clamp(38px,8vw,68px);font-weight:900;line-height:1;margin:28px 0 10px}
+.sub{color:var(--mute);margin:0 0 36px}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end}
+.p{text-align:center;--c:var(--silver)}.p.r1{--c:var(--gold);order:2}.p.r2{order:1}.p.r3{--c:var(--bronze);order:3}
+.av{display:grid;place-items:center;border-radius:50%;background:var(--up);overflow:hidden;width:38px;height:38px;font-weight:900;flex:none}
+.av img{width:100%;height:100%;object-fit:cover}
+.p .av{width:clamp(64px,14vw,92px);height:clamp(64px,14vw,92px);margin:0 auto 8px;border:4px solid var(--c);font-size:28px}.p.r1 .av{width:clamp(80px,18vw,124px);height:clamp(80px,18vw,124px)}
+.nm{direction:ltr;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.p .v{color:var(--mute);font-size:14px}
+.step{background:var(--c);color:var(--deep);font-weight:900;font-size:40px;border-radius:12px 12px 0 0;margin-top:10px;height:80px;display:grid;place-items:center}.r1 .step{height:130px;font-size:60px}.r3 .step{height:56px;font-size:32px}
+.board{background:var(--deep);border-radius:0 0 16px 16px;padding:14px;margin-bottom:24px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+button{font:600 15px Rubik,sans-serif;color:var(--ink);background:var(--up);border:0;border-radius:10px;padding:11px 16px;cursor:pointer}button:hover{background:#3b1a85}button[aria-pressed=true]{background:var(--kick);color:#062b00}
+input{flex:1 1 200px;font:16px Rubik,sans-serif;color:var(--ink);background:var(--bg);border:1px solid #6d4fae;border-radius:10px;padding:10px 14px}input::placeholder{color:var(--mute)}
+ol{list-style:none;margin:0;padding:0}
+li{position:relative;display:grid;grid-template-columns:34px 38px 1fr auto;gap:12px;align-items:center;padding:9px 10px;border-radius:10px;overflow:hidden;margin-bottom:4px;isolation:isolate}
+li::before{content:"";position:absolute;inset:0 0 0 auto;width:var(--w);background:var(--up);z-index:-1;border-radius:10px}
+.n{font-weight:900;text-align:center;font-variant-numeric:tabular-nums}li .nm{text-align:right}
+.gap{display:block;font-size:13px;color:var(--mute)}.val{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.none{text-align:center;color:var(--mute);padding:28px}
+footer{color:var(--mute);text-align:center;padding:0 16px 40px;font-size:14px}
+</style></head><body>
+<header><a href="https://yardenrgs.github.io/link-page/">YardenRGS</a><a id="live" href="https://kick.com/yardenrgs">לערוץ ב-Kick</a></header>
+<main><h1>הצופים הכי כבדים</h1><p class="sub" id="sub"></p>
+<section class="pod" id="pod" aria-label="שלושת הראשונים"></section>
+<section class="board"><div class="bar"><span id="tabs" class="bar" style="margin:0"></span><input id="q" type="search" placeholder="חפשו את השם שלכם ב-Kick" aria-label="חיפוש צופה"></div><ol id="list"></ol></section></main>
+<footer id="foot"></footer>
+<script>
+const CH='yardenrgs',SITE='https://yardenrgs.github.io/link-page/',API='https://script.google.com/macros/s/AKfycbzwmapol3nTmdNg5Al6PWrozZyIzy7diMj9kBenX6n-orRvuctc1Wi2rnWDep7uOw/exec';
+// גיבוי בלבד (דקות, 6.12.2026). הרשימה המלאה נמשכת מהאתר הראשי.
+const BACKUP="MushroomSty:3565|THEEPIC_S:3080|eyal283:1890|MV3_SHAUL:1550|ido6:1515|TomTC12:1515|flyspring252:1175|Oliverremez:1135|ori100:955|Ginger100:825|omer00111122:760|GISPAN:680|ziv111:650|jefo1122:605|nirams_1:575|Koren_va:495|SHMUFTZIK:485|BobVQ:450|mushroomsty2:405|eitam2:360|Gabso7:345|jefo11222:345|Liel_World:325|GOLDEN_S1:320|ITAY_CANONI:300|mayan97858:295|GalGM:280|Azulay3:230|ilikeman123:210|etayneu:205|zlixy132:200|TripleDrink:200|Gal_polesh:160|JakeFutureFanz:155|YonatanCher:150|coconut_ganster1:140|LAFLA9:140|MegaLiveM:130|matangg:125|kipodi1:125|itay2223:120|tost_taim:120|fiendbtc:110|Shiri3:105|OKungFu:105|YairHayat:105|hamsa_hgaverr:95|mr_liam12:95|ChubbyGG:90|Frogi_x:90".split('|').map(x=>{const[n,v]=x.split(':');return{n,v:+v}});
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T={watch:{l:'זמן צפייה',d:BACKUP},chat:{l:'צ׳אט',u:'הודעות',d:[]},all:{l:'גיפטים',u:'גיפטים',d:[]},kicks:{l:'קיקס',u:'קיקס',d:[]}};
+let cur='watch',pics={};
+const fmt=v=>{if(cur!=='watch')return v.toLocaleString('he')+' '+T[cur].u;const h=Math.floor(v/60),m=v%60;return h?h+' שע׳'+(m?' '+m+' דק׳':''):m+' דק׳'};
+const merge=(a,b)=>{const m=new Map();for(const x of[...a,...b]){const k=String(x.n).toLowerCase(),v=+x.v||0;if(!v||k===CH)continue;if(!m.has(k)||m.get(k).v<v)m.set(k,{n:String(x.n),v})}
+ return rank([...m.values()])};
+const rank=l=>{l.sort((a,b)=>b.v-a.v);l.forEach((x,i)=>x.r=i&&l[i-1].v===x.v?l[i-1].r:i+1);return l};
+T.watch.d=merge(BACKUP,[]);
+const av=n=>`<span class="av" data-n="${esc(n)}">${pics[n]?`<img src="${esc(pics[n])}" alt="">`:esc(n[0].toUpperCase())}</span>`;
+function draw(){
+ const d=T[cur].d,q=$('q').value.trim().toLowerCase(),max=d[0]?.v||1;
+ $('sub').textContent=cur==='watch'?`${d.length} צופים, ${Math.round(d.reduce((s,x)=>s+x.v,0)/60).toLocaleString('he')} שעות צפייה ביחד בערוץ של YardenRGS ב-Kick`:`${d.length} צופים בטבלה`;
+ $('tabs').innerHTML=Object.keys(T).filter(k=>T[k].d.length).map(k=>`<button data-k="${k}" aria-pressed="${k===cur}">${T[k].l}</button>`).join('');
+ $('pod').innerHTML=d.slice(0,3).map((x,i)=>`<div class="p r${i+1}">${av(x.n)}<div class="nm">${esc(x.n)}</div><div class="v">${fmt(x.v)}</div><div class="step">${x.r}</div></div>`).join('');
+ let rows=q?d.filter(x=>x.n.toLowerCase().includes(q)).slice(0,10):d.slice(3,10);
+ $('list').innerHTML=rows.map(x=>{const up=d.filter(y=>y.v>x.v).pop();return`<li style="--w:${x.v/max*100}%"><span class="n">${x.r}</span>${av(x.n)}<span><span class="nm" style="display:block">${esc(x.n)}</span>${q&&up?`<span class="gap">עוד ${fmt(up.v-x.v)} כדי להשוות למקום ${up.r}</span>`:''}</span><span class="val">${fmt(x.v)}</span></li>`}).join('')||(q?'<div class="none">לא מצאתי את השם הזה. אולי עוד לא צברתם מספיק צפייה?</div>':'');
+}
+$('q').oninput=draw;
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;draw();faces()}};
+const J=u=>fetch(u,{signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw 0;return r});
+async function faces(){for(const x of T[cur].d.slice(0,10)){if(x.n in pics)continue;pics[x.n]='';try{const j=await(await J(`https://kick.com/api/v2/channels/${CH}/users/${encodeURIComponent(x.n)}`)).json();if(/^https:/.test(j.profile_pic||'')){pics[x.n]=j.profile_pic;draw()}}catch(e){}}}
+async function live(){try{const s=(await(await J('https://kick.com/api/v2/channels/'+CH)).json()).livestream,a=$('live');a.className=s?'live':'';a.textContent=s?`בלייב עכשיו, ${s.viewer_count||0} צופים`:'לערוץ ב-Kick'}catch(e){}}
+async function load(){
+ let ok=false;
+ await Promise.all([
+  J(SITE+'?t='+Date.now()).then(r=>r.text()).then(t=>{const m=t.match(/BOTRIX_WATCH\s*=\s*(\[[\s\S]*?\])/);T.watch.d=merge(T.watch.d,JSON.parse(m[1]));ok=true}).catch(()=>{}),
+  J(API+'?top=1&t='+Date.now()).then(r=>r.json()).then(j=>{for(const k in T)if(Array.isArray(j[k]))T[k].d=k==='watch'?merge(T.watch.d,j[k]):merge(j[k],[]);ok=true}).catch(()=>{})]);
+ $('foot').textContent=ok?'נבדק לאחרונה ב-'+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}):'מוצגים נתונים שמורים מ-6.12.2026';
+ if(!T[cur].d.length)cur='watch';draw();faces()}
+draw();load();live();setInterval(()=>{if(!document.hidden){load();live()}},120000);
+</script></body></html>
