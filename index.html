@@ -460,7 +460,7 @@ background:linear-gradient(120deg,#ff4fa3 0%,#ff7a3d 45%,#3b1a85 100%);box-shado
 .cdgrid div{background:linear-gradient(180deg,#3b1a85,#1c0b3f);border:2px solid #7a4dff66;border-radius:20px;padding:16px 8px;text-align:center;box-shadow:0 6px 0 #12062b}
 .cdgrid b{display:block;font-family:var(--f);font-weight:900;font-size:clamp(30px,5vw,54px);line-height:1;color:#ffd43b;text-shadow:0 3px 0 #7a3d00,0 0 18px #ffc83d55;font-variant-numeric:tabular-nums}
 .cdgrid span{font-size:13px;color:#cbb8f5;font-weight:700}
-.banbox.sub{border-color:#53fc1888;box-shadow:0 0 60px -18px var(--kick)}.banbox.sub .bantag{background:var(--kick);color:var(--kickInk);box-shadow:0 4px 0 #2a8a00}
+.banbox.subm{border-color:#53fc1888;box-shadow:0 0 60px -18px var(--kick)}.banbox.subm .bantag{background:var(--kick);color:var(--kickInk);box-shadow:0 4px 0 #2a8a00}
 .tctl{grid-column:1/-1;display:grid;gap:10px}
 .tnow{text-align:center;padding:18px;border-radius:20px;background:linear-gradient(180deg,#3b1a85,#1c0b3f);border:2px solid #7a4dff66}
 .tnow small{display:block;color:#cbb8f5;font-weight:700}.tnow b{display:block;font-size:clamp(36px,8vw,56px);font-weight:900;color:#ffd43b;text-shadow:0 3px 0 #7a3d00;direction:ltr;font-variant-numeric:tabular-nums}.tnow em{font-style:normal;color:#ffc83d;font-weight:800}
@@ -1564,7 +1564,7 @@ const SUB_END='2027-04-13T00:00:00+03:00';   // תחילת הסאבאתון: 13 
  const API2=CFG.sheetApi&&/^https:\/\/script\.google\.com\//.test(CFG.sheetApi)?CFG.sheetApi:'';
  const fmt=t=>{const d=new Date(t);return '📅 '+d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'numeric'})+' · '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})};
  let mode='',LT=null,lastF=0;
- const setMode=m=>{if(m===mode)return;mode=m;for(const c of ['sub','done','live'])box.classList.toggle(c,m===c);const tag=box.querySelector('.bantag');
+ const setMode=m=>{if(m===mode)return;mode=m;for(const c of ['sub','done','live'])box.classList.toggle(c==='sub'?'subm':c,m===c);const tag=box.querySelector('.bantag');
   $('subRules').hidden=m==='ban'||m==='done';$('banNext').hidden=m!=='ban';
   if(m==='ban'){tag.textContent='⛔ הערוץ בבאן';$('banTitle').textContent='הבאן יורד בעוד';$('banSub').textContent='עד אז אפשר לחכות לי בדיסקורד ובטיקטוק. תכף חוזרים לשדר!';$('banDate').textContent=fmt(banE)}
   else if(m==='sub'){tag.textContent='🔥 סאבאתון בקרוב';$('banTitle').textContent='עד תחילת הסאבאתון';$('banSub').textContent='הסאבאתון מתחיל ב־13 באפריל ב־00:00. תהיו שם בלייב!';$('banDate').textContent=fmt(subE)}
