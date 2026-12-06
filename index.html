@@ -918,7 +918,7 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
       <button role="tab" aria-selected="true" data-t="week">גיפטרים השבוע</button>
       <button role="tab" aria-selected="false" data-t="month">גיפטרים החודש</button>
       <button role="tab" aria-selected="false" data-t="all">גיפטרים מכל הזמנים</button>
-      <button role="tab" aria-selected="false" data-t="kicks">💚 קיקס</button>
+      <button role="tab" aria-selected="false" data-t="kicks">💚 קיקס מכל הזמנים</button>
       <button role="tab" aria-selected="false" data-t="watch">צפייה</button>
       <button role="tab" aria-selected="false" data-t="chat">פעילים בצ׳אט</button>
     </div>
@@ -1313,6 +1313,9 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
         <div class="panel"><h3>⏱ תאריכים</h3><p class="tnote">ריק = לפי מה שבקוד.</p>
           <label for="cBan">הבאן יורד ב־</label><input id="cBan" type="datetime-local">
           <label for="cSub">הסאבאתון מתחיל ב־</label><input id="cSub" type="datetime-local"></div>
+        <div class="panel" style="grid-column:1/-1"><h3>👀 טופ הצפייה (מבוטריקס)</h3><p class="tnote">בבוטריקס: Loyalty ← לוחצים על Watchtime כדי למיין ← מסמנים את השורות ← Ctrl+C ← מדביקים כאן. או כותבים שורה לכל אחד: <span dir="ltr">ori100 15h 55min</span></p>
+          <textarea id="cWatch" rows="6" dir="ltr" style="min-height:130px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);font:600 14px ui-monospace,monospace;padding:10px 12px;resize:vertical"></textarea>
+          <p class="tnote" id="cWatchN"></p></div>
         <div class="panel"><h3>📬 מה פתוח לשליחה</h3><p class="tnote">כיבוי = הצופים לא יוכלו לשלוח.</p>
           <label class="tg"><input type="checkbox" id="cSug"> הצעות</label><label class="tg"><input type="checkbox" id="cQ"> שאלות</label>
           <label class="tg"><input type="checkbox" id="cArt"> עיצובים</label><label class="tg"><input type="checkbox" id="cBiz"> פניות עסקיות</label></div>
@@ -1452,7 +1455,7 @@ const CFG={
   email:'YardenRGS@gmail.com',
   wa:'972586542578',
   subathonWidget:'https://botrix.live/widgets/subathon/?bid=U9BL6vTu5Hrsx2NVnQ4nzw',   // קישור ה־OBS Widget של הסאבאתון מבוטריקס
-  sheetApi:'https://script.google.com/macros/s/AKfycbxpBILeCzNzfBdXgvLdQNDR5oqwm0V5VvzvqOOskhgaxtwW_CGWDiUGVbE704tcXA/exec'   // כתובת ה־Web App של Google Apps Script (מסתיימת ב־/exec)
+  sheetApi:'https://script.google.com/macros/s/AKfycbzwmapol3nTmdNg5Al6PWrozZyIzy7diMj9kBenX6n-orRvuctc1Wi2rnWDep7uOw/exec'   // כתובת ה־Web App של Google Apps Script (מסתיימת ב־/exec)
 };
 const TOP={week:{label:'גיפטים',list:[]},month:{label:'גיפטים',list:[]},all:{label:'גיפטים',list:[]},kicks:{label:'קיקס',list:[]},watch:{label:'',list:[]},chat:{label:'הודעות',list:[]}};
 
@@ -2040,13 +2043,20 @@ loadQ();loadA();
  loadCfg();
  const toLocal=v=>{if(!v)return'';const d=new Date(v);if(isNaN(d))return'';const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())};
  const fromLocal=v=>v?new Date(v).toISOString():'';
+ const fmtW=v=>{const d=Math.floor(v/1440),h=Math.floor(v%1440/60),m=Math.round(v%60);return (d?d+'d ':'')+(h?h+'h ':'')+(m?m+'min':'')||'0min'};
+ const toMin=s=>{const g=re=>{const m=s.match(re);return m?+m[1]:0};return g(/(\d+)\s*d(?![a-z])/i)*1440+g(/(\d+)\s*h/i)*60+g(/(\d+)\s*m/i)};
+ const parseWatch=txt=>txt.split(/\n/).map(l=>{l=l.trim();if(!l)return null;const tm=l.match(/(\d+\s*d\s*)?(\d+\s*h\s*)?(\d+\s*min|\d+\s*m\b)?\s*$/i);
+  const timeStr=(l.match(/((\d+\s*d\s*)?(\d+\s*h)\s*(\d+\s*min?)?|\d+\s*min)/i)||[''])[0];const v=toMin(timeStr);
+  const name=l.split(/[\t ]+/).find(w=>/[a-z_\u0590-\u05ff]/i.test(w)&&!/^\d+(d|h|min|m)$/i.test(w)&&!/^(min|h|d)$/i.test(w));return name&&v?{n:name,v}:null}).filter(Boolean);
+ const wCount=()=>{const L=parseWatch($('cWatch').value);$('cWatchN').textContent=L.length?'זוהו '+L.length+' צופים. המוביל: '+L.sort((a,b)=>b.v-a.v)[0].n+' ('+fmtW(L[0].v)+')':'עוד לא הודבק כלום.'};
+ $('cWatch').addEventListener('input',wCount);
  const post3=async d=>{try{const r=await fetch(API3,{method:'POST',body:JSON.stringify(d)});return await r.json()}catch(e){return null}};
  const key=()=>window.yrKey&&yrKey(),R=()=>(window.yrRole&&yrRole())||{};
  let EM='';
  const drawSet=async()=>{const k=key();$('setLock').hidden=!!k;$('setBody').hidden=!k;if(!k)return;const r=R();
   $('setWho').textContent='✓ מחובר כ־'+(r.role==='owner'?((r.n||'ירדן')+' (בעלים 👑)'):(r.n||'צוות'));
   const can=!!r.set;$('setPanels').hidden=!can;$('cSave').hidden=!can;$('setNo').hidden=can;
-  if(can&&C){$('cAnn').value=C.ann||'';$('cAnnOn').checked=!!C.annOn;$('cBan').value=toLocal(C.banEnd);$('cSub').value=toLocal(C.subStart);
+  if(can&&C){$('cWatch').value=(C.watch||[]).map(x=>x.n+' '+fmtW(x.v)).join('\n');wCount();$('cAnn').value=C.ann||'';$('cAnnOn').checked=!!C.annOn;$('cBan').value=toLocal(C.banEnd);$('cSub').value=toLocal(C.subStart);
    $('cSug').checked=C.openSug!==false;$('cQ').checked=C.openQ!==false;$('cArt').checked=C.openArt!==false;$('cBiz').checked=C.openBiz!==false}
   $('teamBox').hidden=r.role!=='owner';$('kickBox').hidden=r.role!=='owner';if(r.role==='owner'){drawTeam();kickSt()}};
  const kickSt=async()=>{try{const r=await fetch(API3+'?kickstatus=1&key='+encodeURIComponent(key())+'&t='+Date.now());const j=await r.json();
@@ -2065,7 +2075,7 @@ loadQ();loadA();
   else if(b.dataset.ts)tmod({op:'set',k:b.dataset.ts,set:b.dataset.v==='1'});
   else if(b.dataset.tx&&confirm('להסיר מהצוות? הגישה שלו תיחסם מיד.'))tmod({op:'del',k:b.dataset.tx})});
  $('cSave').addEventListener('click',async()=>{const b=$('cSave');b.disabled=true;
-  const j=await post3({action:'cfg',key:key(),cfg:{ann:$('cAnn').value,annOn:$('cAnnOn').checked,banEnd:fromLocal($('cBan').value),subStart:fromLocal($('cSub').value),openSug:$('cSug').checked,openQ:$('cQ').checked,openArt:$('cArt').checked,openBiz:$('cBiz').checked}});
+  const j=await post3({action:'cfg',key:key(),cfg:{watch:parseWatch($('cWatch').value),ann:$('cAnn').value,annOn:$('cAnnOn').checked,banEnd:fromLocal($('cBan').value),subStart:fromLocal($('cSub').value),openSug:$('cSug').checked,openQ:$('cQ').checked,openArt:$('cArt').checked,openBiz:$('cBiz').checked}});
   b.disabled=false;if(j&&j.ok){store.set('yr_annx','');applyCfg(j);say('ההגדרות נשמרו ✓')}else say('לא הצלחתי לשמור')});
  $('slSend').addEventListener('click',async()=>{EM=$('slEmail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(EM)){$('slErr').textContent='אימייל לא תקין';return}
   $('slErr').textContent='שולח...';await post3({action:'login1',e:EM});$('slErr').textContent='אם האימייל מורשה, נשלח אליו קוד. בדקו גם בספאם.';$('sl1').hidden=true;$('sl2').hidden=false;$('slCode').focus()});
