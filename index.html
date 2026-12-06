@@ -32,8 +32,29 @@ button{font-family:var(--f)}
 .hd{margin-bottom:36px}.hd h2{margin-top:14px}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 /* reveal */
-.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
-.rv.in{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s}
+.rv[data-a=zoom]{transform:scale(.88)}
+.rv[data-a=left]{transform:translateX(-70px)}
+.rv[data-a=right]{transform:translateX(70px)}
+.rv[data-a=flip]{transform:perspective(1000px) rotateX(16deg) translateY(50px);transform-origin:50% 100%}
+.rv[data-a=blur]{filter:blur(12px);transform:translateY(24px) scale(.98)}
+.rv.in{opacity:1;transform:none;filter:none}
+/* scroll animations: stagger children */
+.stg>*{opacity:0;transform:translateY(26px) scale(.94);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)!important;transition-delay:calc(var(--i,0)*70ms)!important}
+.stg.go>*{opacity:1;transform:none}
+/* section titles: wipe + underline */
+.hd h2{position:relative}
+.hd.rv h2{clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.2,.8,.2,1) .15s}
+.hd.rv.in h2{clip-path:inset(-20% -10% -30% -10%)}
+.hd.rv .pill{transform:translateY(-14px) scale(.8);opacity:0;transition:.6s cubic-bezier(.2,.8,.2,1) .05s}
+.hd.rv.in .pill{transform:none;opacity:1}
+.hd.rv .sub{opacity:0;transform:translateY(12px);transition:.7s .35s}
+.hd.rv.in .sub{opacity:1;transform:none}
+/* parallax orbs */
+.band{isolation:isolate;overflow-x:clip}
+.pxo{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.28;pointer-events:none;will-change:transform}
+/* hero scroll-out */
+.heroOut{will-change:transform,opacity}
 /* intro */
 #intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,#3b1a85,#0d0420 70%);display:grid;place-items:center;text-align:center;transition:opacity .6s,visibility .6s;cursor:pointer}
 #intro.gone{opacity:0;visibility:hidden}
@@ -676,7 +697,7 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
 @media(max-width:860px){.tgrid,.sg,.bgrid,.rpcard{grid-template-columns:minmax(0,1fr)}.city{min-height:260px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hgrid{grid-template-columns:minmax(0,1fr)}.char{max-width:340px;order:-1}.steps3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.sgrid,.f2,.offers{grid-template-columns:minmax(0,1fr)}.lc{max-width:none}.fbtns{grid-template-columns:minmax(0,1fr)}.arena{aspect-ratio:3/4}.hud div{font-size:12px;padding:5px 8px}.bubble{font-size:13px}}
 @media(hover:none),(pointer:coarse){.spot{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.ilogo span{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv,.stg>*{opacity:1!important;transform:none!important;filter:none!important}.hd.rv h2{clip-path:none!important}.hd.rv .pill,.hd.rv .sub{opacity:1!important;transform:none!important}.pxo{display:none}.rv.ilogo span{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -812,9 +833,9 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
     <div class="subrules" id="subRules" hidden>
       <p class="srh">⏱ ככה מוסיפים זמן לסאבאתון</p>
       <div class="srgrid">
-        <div style="--c:#ff3d81"><i>🎁</i><b>כל גיפט</b><em>+10 דק׳</em></div>
-        <div style="--c:#53fc18"><i>💚</i><b>כל 100 קיקס</b><em>+2 דק׳</em></div>
-        <div style="--c:#ffc83d"><i>💵</i><b>כל דולר</b><em>+1 דק׳</em></div>
+        <div style="--c:#ff3d81"><i>🎁</i><b>כל גיפט</b><em>+1 שעה</em></div>
+        <div style="--c:#53fc18"><i>💚</i><b>כל 100 קיקס</b><em>+10 דק׳</em></div>
+        <div style="--c:#ffc83d"><i>💵</i><b>כל דולר</b><em>+10 דק׳</em></div>
       </div>
     </div>
   </div>
@@ -1431,7 +1452,7 @@ const CFG={
   email:'YardenRGS@gmail.com',
   wa:'972586542578',
   subathonWidget:'https://botrix.live/widgets/subathon/?bid=U9BL6vTu5Hrsx2NVnQ4nzw',   // קישור ה־OBS Widget של הסאבאתון מבוטריקס
-  sheetApi:'https://script.google.com/macros/s/AKfycbwcMBEVsHZqE2HVaAvQTzl1_KQ5-EGhLzWfu3PtSiR-ttZ_3DzzO6jNnn6RcVQO39E/exec'   // כתובת ה־Web App של Google Apps Script (מסתיימת ב־/exec)
+  sheetApi:'https://script.google.com/macros/s/AKfycbxpBILeCzNzfBdXgvLdQNDR5oqwm0V5VvzvqOOskhgaxtwW_CGWDiUGVbE704tcXA/exec'   // כתובת ה־Web App של Google Apps Script (מסתיימת ב־/exec)
 };
 const TOP={week:{label:'גיפטים',list:[]},month:{label:'גיפטים',list:[]},all:{label:'גיפטים',list:[]},kicks:{label:'קיקס',list:[]},watch:{label:'',list:[]},chat:{label:'הודעות',list:[]}};
 
@@ -1536,7 +1557,7 @@ const RULES=[['🤝','כבוד לכולם','בלי עלבונות, גזענות 
 $('rgrid').innerHTML=RULES.map(r=>`<div class="rule rv" style="--c:${r[3]}"><i>${r[0]}</i><div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('');
 
 /* ban countdown, clips, emotes */
-const BAN_END='2026-12-07T01:35:59+02:00';   // תאריך ושעה שהבאן יורד, למשל '2026-12-03T20:00:00+02:00'
+const BAN_END='2026-12-06T14:30:00+02:00';   // תאריך ושעה שהבאן יורד, למשל '2026-12-03T20:00:00+02:00'
 const SUB_END='2027-04-13T00:00:00+03:00';   // תחילת הסאבאתון: 13 באפריל 2027 ב־00:00
 {const box=document.querySelector('.banbox');let banE=new Date(BAN_END).getTime(),subE=new Date(SUB_END).getTime();
  window.yrSetDates=(b,su)=>{if(b){const t=new Date(b).getTime();if(!isNaN(t))banE=t}if(su){const t=new Date(su).getTime();if(!isNaN(t))subE=t}mode=''};const pad=n=>String(n).padStart(2,'0');
@@ -1580,7 +1601,8 @@ $('emoGrid').innerHTML=EMOTES.length?EMOTES.map(e=>`<button class="emo2" type="b
 /* welcome popup */
 {const wp=$('wpop');let seen=false;try{seen=sessionStorage.getItem('yr_wp')==='1'}catch(e){}
  const close=()=>{wp.hidden=true;try{sessionStorage.setItem('yr_wp','1')}catch(e){}};
- const end=new Date(BAN_END).getTime();
+ const banOn=new Date(BAN_END).getTime()>Date.now();const end=banOn?new Date(BAN_END).getTime():new Date(SUB_END).getTime();
+ if(!banOn)$('wpop').querySelector('p').textContent='הבאן ירד! 🎉 ספרו איתי לאחור עד תחילת הסאבאתון ב־13 באפריל.';
  if(!seen&&end>Date.now()){const pad=n=>String(n).padStart(2,'0');const upd=()=>{const sec=Math.max(0,Math.floor((end-Date.now())/1000));$('wD').textContent=pad(Math.floor(sec/86400));$('wH').textContent=pad(Math.floor(sec%86400/3600));$('wM').textContent=pad(Math.floor(sec%3600/60))};
   setTimeout(()=>{upd();wp.hidden=false;const wi=setInterval(()=>{if(wp.hidden)clearInterval(wi);else upd()},1000)},2600)}
  $('wx').addEventListener('click',close);$('wgo').addEventListener('click',close);wp.addEventListener('click',e=>{if(e.target===wp)close()});
@@ -1669,8 +1691,29 @@ function makeCatRunner(cv,opts){
 if(!RM)makeCatRunner($('catcv'));
 
 /* reveal */
+/* scroll animations: give each reveal block its own effect */
+{const A=['up','zoom','flip','blur'];let n=0;
+ document.querySelectorAll('.rv').forEach(el=>{if(el.dataset.a||el.classList.contains('hd'))return;
+  if(/grid|steps3|rplinks|boardcta/.test(el.className)){el.dataset.a=A[n++%A.length];return}
+  if(el.classList.contains('rpcard')||el.classList.contains('banbox')){el.dataset.a='zoom';return}
+  el.dataset.a=n++%2?'right':'left'})}
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(countUp);io.unobserve(e.target)}},{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* stagger the items inside grids as they scroll into view */
+if(!RM){const SEL='.sgrid,.sgrid2,.tgrid,.rgrid,.ggrid,.egrid,.cgrid2,.bgrid,.hgrid,.wgrid,.srgrid,.setgrid,.steps3,.rplinks,.cdgrid,.chips,.faq,.podium,.emo,.stats,.artgal,.specs,.cmds';
+ const sio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const c=e.target;[...c.children].forEach((k,i)=>k.style.setProperty('--i',Math.min(i,12)));
+  requestAnimationFrame(()=>c.classList.add('go'));const t=600+Math.min(c.children.length,12)*70+150;setTimeout(()=>{c.classList.remove('stg','go');[...c.children].forEach(k=>k.style.removeProperty('--i'))},t);sio.unobserve(c)}},{threshold:.15});
+ document.querySelectorAll(SEL).forEach(c=>{if(c.children.length<2||c.closest('.bmod'))return;c.classList.add('stg');sio.observe(c)})}
+/* parallax orbs in every section + hero scroll-out */
+if(!RM){const COLS=['#53fc18','#ff3d81','#5ee6ff','#7c4dff','#ffc83d','#1e8bff'];const OR=[];
+ document.querySelectorAll('section.band').forEach((sec,i)=>{for(let k=0;k<2;k++){const o=document.createElement('i');o.className='pxo';o.setAttribute('aria-hidden','true');
+  const sz=180+((i*7+k*5)%5)*50;o.style.cssText=`width:${sz}px;height:${sz}px;background:${COLS[(i*2+k)%COLS.length]};top:${k?60:8}%;${k?'left':'right'}:${-sz/3}px`;
+  sec.prepend(o);OR.push([o,sec,(k?-1:1)*(.12+((i+k)%3)*.05)])}});
+ const hero=document.querySelector('.hero');if(hero)hero.classList.add('heroOut');
+ let tk=false;const upd=()=>{tk=false;const vh=innerHeight;
+  for(const [o,sec,sp] of OR){const r=sec.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)continue;o.style.transform=`translate3d(0,${((r.top+r.height/2)-vh/2)*sp}px,0)`}
+  if(hero){const y=scrollY,h=hero.offsetHeight||vh;if(y<h*1.2){const p=Math.min(1,y/h);hero.style.transform=`translate3d(0,${y*.25}px,0) scale(${1-p*.06})`;hero.style.opacity=String(1-p*.65)}}};
+ addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd()}
 
 /* legend rp */
 $('conncode').textContent=CFG.legendConnect;
