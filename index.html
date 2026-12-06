@@ -947,7 +947,7 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
       <div class="gnum"><b id="gCur">₪0</b><span>מתוך <span id="gTar">₪400</span></span></div>
       <div class="gbar"><i id="gFill"></i></div>
       <div class="gmeta"><span id="gPct">0%</span><span id="gLeft">נשארו ₪400</span></div>
-      <a class="btn p" href="https://botrix.live/k/yardenrgs/tip" target="_blank" rel="noopener">לתרום ליעד 💗</a>
+      <a class="btn p" href="https://streamelements.com/yardenrgs/tip" target="_blank" rel="noopener">לתרום ליעד 💗</a>
     </div>
   </div>
   <div class="wrap tgrid">
@@ -964,7 +964,7 @@ footer b{display:block;color:var(--ink);font-size:22px;font-weight:900;letter-sp
         <div class="cin"><span>₪</span><input id="customAmt" type="number" inputmode="numeric" min="1" max="10000" placeholder="סכום משלכם"></div>
         <input id="tipMsg" maxlength="120" placeholder="הודעה שתופיע בלייב (לא חובה)">
       </div>
-      <a class="btn p" id="tipbtn" href="https://botrix.live/k/yardenrgs/tip" target="_blank" rel="noopener">לתרום ₪20 💗</a>
+      <a class="btn p" id="tipbtn" href="https://streamelements.com/yardenrgs/tip" target="_blank" rel="noopener">לתרום ₪20 💗</a>
       <p style="margin:12px 0 0;font-size:13px">בדף של Botrix מקלידים את הסכום שבחרתם. ההודעה שכתבתם מועתקת אוטומטית.</p>
     </div>
     <div class="panel rv">
@@ -1457,7 +1457,9 @@ const CFG={
   subathonWidget:'https://botrix.live/widgets/subathon/?bid=U9BL6vTu5Hrsx2NVnQ4nzw',   // קישור ה־OBS Widget של הסאבאתון מבוטריקס
   sheetApi:'https://script.google.com/macros/s/AKfycbzwmapol3nTmdNg5Al6PWrozZyIzy7diMj9kBenX6n-orRvuctc1Wi2rnWDep7uOw/exec'   // כתובת ה־Web App של Google Apps Script (מסתיימת ב־/exec)
 };
-const TOP={week:{label:'גיפטים',list:[]},month:{label:'גיפטים',list:[]},all:{label:'גיפטים',list:[]},kicks:{label:'קיקס',list:[]},watch:{label:'',list:[]},chat:{label:'הודעות',list:[]}};
+/* טופ צפייה מבוטריקס (ייצוא 6.12.2026, בדקות). להחליף בייצוא חדש כשרוצים לעדכן */
+const BOTRIX_WATCH=[{"n":"MushroomSty","v":3565},{"n":"THEEPIC_S","v":3080},{"n":"eyal283","v":1890},{"n":"MV3_SHAUL","v":1550},{"n":"ido6","v":1515},{"n":"TomTC12","v":1515},{"n":"flyspring252","v":1175},{"n":"Oliverremez","v":1135},{"n":"ori100","v":955},{"n":"Ginger100","v":825},{"n":"omer00111122","v":760},{"n":"GISPAN","v":680},{"n":"ziv111","v":650},{"n":"jefo1122","v":605},{"n":"nirams_1","v":575},{"n":"Koren_va","v":495},{"n":"SHMUFTZIK","v":485},{"n":"BobVQ","v":450},{"n":"mushroomsty2","v":405},{"n":"eitam2","v":360},{"n":"Gabso7","v":345},{"n":"jefo11222","v":345},{"n":"Liel_World","v":325},{"n":"GOLDEN_S1","v":320},{"n":"ITAY_CANONI","v":300},{"n":"mayan97858","v":295},{"n":"GalGM","v":280},{"n":"Azulay3","v":230},{"n":"ilikeman123","v":210},{"n":"etayneu","v":205},{"n":"zlixy132","v":200},{"n":"TripleDrink","v":200},{"n":"Gal_polesh","v":160},{"n":"JakeFutureFanz","v":155},{"n":"YonatanCher","v":150},{"n":"coconut_ganster1","v":140},{"n":"LAFLA9","v":140},{"n":"MegaLiveM","v":130},{"n":"matangg","v":125},{"n":"kipodi1","v":125},{"n":"itay2223","v":120},{"n":"tost_taim","v":120},{"n":"fiendbtc","v":110},{"n":"Shiri3","v":105},{"n":"OKungFu","v":105},{"n":"YairHayat","v":105},{"n":"hamsa_hgaverr","v":95},{"n":"mr_liam12","v":95},{"n":"ChubbyGG","v":90},{"n":"Frogi_x","v":90},{"n":"BeNTSii","v":90},{"n":"1_Heal","v":90},{"n":"DannyHolywoo4","v":85},{"n":"FragY9","v":85},{"n":"APOLLON15","v":85},{"n":"benlevi1241","v":85},{"n":"Niko768","v":85},{"n":"LiorMam","v":75},{"n":"korenSKI","v":75},{"n":"MR_LIBERNOVO67","v":75},{"n":"F3nixXz","v":70},{"n":"shilo_sabag","v":70},{"n":"Eitan_Adolf","v":70},{"n":"Yairr1","v":65},{"n":"L3d_ison","v":65},{"n":"Ab1t0","v":65},{"n":"GILLEVI","v":65},{"n":"@Kicklet","v":65},{"n":"SHPRUNG_GOMER2","v":60},{"n":"VEX_panda1","v":60},{"n":"SHPRUNG_GOMER","v":55},{"n":"ToMeriZen","v":55},{"n":"vffcbh23324","v":55},{"n":"FoxSuS1","v":55},{"n":"DANIELZAGOR","v":55},{"n":"YORAM44","v":55},{"n":"nikpp","v":50},{"n":"Traick","v":50},{"n":"Abola1234","v":50},{"n":"Adam_m89","v":50},{"n":"thewitcher_666","v":45},{"n":"ZiroxGG2","v":45},{"n":"CRL14","v":45},{"n":"SHARMOTAGDOLA","v":45},{"n":"X3Senpai","v":45},{"n":"ADOLF_SVRGG","v":45},{"n":"XLLkondom","v":45},{"n":"Cosmos69","v":45},{"n":"ArielQr_TV","v":40},{"n":"noya15","v":40},{"n":"Cookietasi21","v":40},{"n":"goonerblud6767","v":40},{"n":"amzi_NGL","v":40},{"n":"natan5731","v":40},{"n":"mandigg","v":40},{"n":"misterbomi","v":40},{"n":"AlonMiz","v":40},{"n":"koshimasrih","v":40},{"n":"NitroJam","v":25}];
+const TOP={week:{label:'גיפטים',list:[]},month:{label:'גיפטים',list:[]},all:{label:'גיפטים',list:[]},kicks:{label:'קיקס',list:[]},watch:{label:'',list:BOTRIX_WATCH.slice()},chat:{label:'הודעות',list:[]}};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1743,8 +1745,9 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.ge
 draw('week');
 {const SA=CFG.sheetApi&&/^https:\/\/script\.google\.com\//.test(CFG.sheetApi)?CFG.sheetApi:'';let lastT=0;
  const ago=()=>{if(!lastT)return;const m=Math.floor((Date.now()-lastT)/60000);$('lstat').textContent='מתעדכן אוטומטית · '+(m<1?'עודכן עכשיו':'עודכן לפני '+m+' דק׳')};
+ const mergeW=l=>{const m=new Map();for(const x of BOTRIX_WATCH.concat(l||[])){const k=String(x.n).toLowerCase(),o=m.get(k);if(!o||(+x.v||0)>(+o.v||0))m.set(k,{n:x.n,v:+x.v||0})}return[...m.values()].sort((a,b)=>b.v-a.v)};
  const loadTop=async()=>{if(!SA)return;try{const r=await fetch(SA+'?top=1&t='+Date.now());const j=await r.json();if(!j||!j.ok)return;
-  for(const k of Object.keys(TOP))if(Array.isArray(j[k]))TOP[k].list=j[k];lastT=Date.now();ago();draw(curT)}catch(e){}};
+  for(const k of Object.keys(TOP))if(Array.isArray(j[k]))TOP[k].list=k==='watch'?mergeW(j[k]):j[k];lastT=Date.now();ago();draw(curT)}catch(e){}};
  if(SA){loadTop();setInterval(()=>{if(!document.hidden)loadTop()},120000);setInterval(ago,30000)}else $('lstat').textContent='הטבלה המלאה בבוטריקס'}
 
 /* tip */
